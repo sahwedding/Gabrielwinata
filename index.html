@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Walimatul Khitan — Gabriel Elwinata</title>
-    <meta name="description" content="Undangan Digital Walimatul Khitan Gabriel Elwinata — Tema Sepak Bola">
+    <meta name="description" content="Undangan Digital Walimatul Khitan Gabriel Elwinata — Tema Sepak Bola Elegan">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,9 +27,11 @@
                         arabic: ['"Amiri"', 'serif'],
                     },
                     colors: {
-                        ice: '#F0F6FF',
-                        skywash: '#DCEBFF',
-                        pitchblue: '#1E40AF',
+                        cream: '#F8FAFD',
+                        ice: '#EFF5FC',
+                        skywash: '#D8E7FA',
+                        dusty: '#5B84B1',
+                        pitchblue: '#1B3B6F',
                         royal: '#1D4ED8',
                         navy: '#0B1F3A',
                         cyanaccent: '#38BDF8',
@@ -42,10 +44,11 @@
                     },
                     animation: {
                         'ken-burns': 'kenBurns 22s ease-in-out infinite alternate',
-                        'float-slow': 'floatSlow 5s ease-in-out infinite',
-                        'spin-slow': 'spin 18s linear infinite',
-                        'spin-ball': 'spinBall 7s linear infinite',
-                        'spin-ball-rev': 'spinBallRev 9s linear infinite',
+                        'float-slow': 'floatSlow 5.5s ease-in-out infinite',
+                        'sway': 'sway 6s ease-in-out infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'spin-ball': 'spinBall 8s linear infinite',
+                        'spin-ball-rev': 'spinBallRev 10s linear infinite',
                     },
                     keyframes: {
                         kenBurns: {
@@ -55,6 +58,10 @@
                         floatSlow: {
                             '0%, 100%': { transform: 'translateY(0px)' },
                             '50%': { transform: 'translateY(-8px)' },
+                        },
+                        sway: {
+                            '0%, 100%': { transform: 'rotate(-4deg) translateY(0px)' },
+                            '50%': { transform: 'rotate(4deg) translateY(-4px)' },
                         },
                         spinBall: {
                             '0%': { transform: 'translateY(0px) rotate(0deg)' },
@@ -76,34 +83,53 @@
         body {
             background-color: #0B1F3A;
             background-image:
-                radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.22) 0px, transparent 50%),
-                radial-gradient(at 85% 85%, rgba(29, 78, 216, 0.35) 0px, transparent 55%),
-                linear-gradient(135deg, #0F2B52 0%, #091930 100%);
+                radial-gradient(at 15% 15%, rgba(91, 132, 177, 0.25) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(29, 78, 216, 0.32) 0px, transparent 55%),
+                linear-gradient(135deg, #0E2545 0%, #08172B 100%);
             color: #0B1F3A;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
         }
+        /* Pola garis lapangan sepak bola halus */
         .pitch-pattern {
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
             background-size: 36px 36px;
         }
+        /* Tekstur kertas lembut */
         .paper-card {
             background-color: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
-            box-shadow: 0 14px 36px -8px rgba(11, 31, 58, 0.22);
+            box-shadow: 0 14px 36px -10px rgba(11, 31, 58, 0.18);
         }
-        .story-scene {
+        /* Bingkai Foto Arch (Lengkung Elegan ala Video) */
+        .arch-frame {
+            border-radius: 999px 999px 28px 28px;
+        }
+
+        /* Animasi Scroll-Reveal Bertahap (AOS Style) */
+        .reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .story-scene.in-view {
+        .reveal-zoom {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.in-view,
+        .reveal-zoom.in-view {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
+        .delay-1 { transition-delay: 0.12s; }
+        .delay-2 { transition-delay: 0.24s; }
+        .delay-3 { transition-delay: 0.36s; }
+
         #cover-screen {
             transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
         }
@@ -161,6 +187,9 @@
         <svg class="absolute -top-12 -right-12 w-56 h-56 text-white/10 animate-spin-slow pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2.2a7.77 7.77 0 0 1 4.1 1.16l-1.5 1.88-2.6-.88-2.6.88-1.5-1.88A7.77 7.77 0 0 1 12 4.2zM9.7 8.4l2.3-.78 2.3.78.9 2.6-1.9 1.9h-2.6l-1.9-1.9zM5.6 7.9l1.2 1.5-.6 2.2-1.8.8a7.8 7.8 0 0 1 1.2-4.5zm.3 6.5l1.6-.7 1.9 1.9-.6 2.1a7.83 7.83 0 0 1-2.9-3.3zm6.1 5.4a7.7 7.7 0 0 1-2.4-.38l.6-2h3.6l.6 2a7.7 7.7 0 0 1-2.4.38zm3.2-2.1l-.6-2.1 1.9-1.9 1.6.7a7.83 7.83 0 0 1-2.9 3.3zm3.6-5.3l-1.8-.8-.6-2.2 1.2-1.5a7.8 7.8 0 0 1 1.2 4.5z"/>
         </svg>
+        <svg class="absolute -bottom-16 -left-16 w-64 h-64 text-cyanaccent/10 animate-spin-slow pointer-events-none" style="animation-direction: reverse;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2.2a7.77 7.77 0 0 1 4.1 1.16l-1.5 1.88-2.6-.88-2.6.88-1.5-1.88A7.77 7.77 0 0 1 12 4.2zM9.7 8.4l2.3-.78 2.3.78.9 2.6-1.9 1.9h-2.6l-1.9-1.9z"/>
+        </svg>
 
         <div class="relative z-10 w-full max-w-md px-6 text-center flex flex-col items-center">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cyanaccent/30 text-cyanaccent text-xs font-semibold tracking-widest uppercase mb-5 backdrop-blur-sm">
@@ -168,20 +197,21 @@
                 Walimatul Khitan
             </div>
 
-            <div class="relative w-44 h-44 mb-6 animate-float-slow">
-                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyanaccent via-white to-gold p-1 shadow-2xl shadow-cyanaccent/30">
-                    <div class="w-full h-full rounded-full overflow-hidden bg-navy">
-                        <img id="cover-photo" src="" alt="Foto Khitanan" class="w-full h-full object-cover">
+            <!-- Bingkai Arch Foto Cover dengan Lencana Bola -->
+            <div class="relative w-44 h-52 mb-6 animate-float-slow">
+                <div class="w-full h-full arch-frame bg-gradient-to-tr from-dusty via-white to-gold p-1.5 shadow-2xl shadow-cyanaccent/25">
+                    <div class="w-full h-full arch-frame overflow-hidden bg-navy">
+                        <img id="cover-photo" src="" alt="Foto Gabriel Elwinata" class="w-full h-full object-cover">
                     </div>
                 </div>
-                <div class="absolute -bottom-1 -right-1 w-11 h-11 rounded-full bg-white text-navy flex items-center justify-center shadow-lg border-2 border-royal animate-spin-slow">
+                <div class="absolute -bottom-2 -right-2 w-12 h-12 rounded-full bg-white text-navy flex items-center justify-center shadow-lg border-2 border-royal animate-spin-slow">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2.2a7.77 7.77 0 0 1 4.1 1.16l-1.5 1.88-2.6-.88-2.6.88-1.5-1.88A7.77 7.77 0 0 1 12 4.2zM9.7 8.4l2.3-.78 2.3.78.9 2.6-1.9 1.9h-2.6l-1.9-1.9zM5.6 7.9l1.2 1.5-.6 2.2-1.8.8a7.8 7.8 0 0 1 1.2-4.5zm.3 6.5l1.6-.7 1.9 1.9-.6 2.1a7.83 7.83 0 0 1-2.9-3.3zm6.1 5.4a7.7 7.7 0 0 1-2.4-.38l.6-2h3.6l.6 2a7.7 7.7 0 0 1-2.4.38zm3.2-2.1l-.6-2.1 1.9-1.9 1.6.7a7.83 7.83 0 0 1-2.9 3.3zm3.6-5.3l-1.8-.8-.6-2.2 1.2-1.5a7.8 7.8 0 0 1 1.2 4.5z"/>
                     </svg>
                 </div>
             </div>
 
-            <h1 id="cover-name" class="font-display text-4xl font-extrabold tracking-tight text-white drop-shadow"></h1>
+            <h1 id="cover-name" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow"></h1>
             <p id="cover-date" class="text-skywash/90 text-sm mt-2 font-medium"></p>
 
             <div class="mt-7 w-full max-w-xs rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md p-4">
@@ -197,24 +227,24 @@
     </div>
 
     <!-- KONTEN UTAMA (MOBILE FRAME 460px) -->
-    <main class="relative w-full max-w-[460px] min-h-screen bg-ice shadow-2xl overflow-hidden pb-28">
+    <main class="relative w-full max-w-[460px] min-h-screen bg-cream shadow-2xl overflow-hidden pb-28">
 
         <!-- ANIMASI BOLA BERPUTAR DI PINGGIR BINGKAI (TAMPIL DI HP) -->
         <div class="pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 overflow-hidden">
             <!-- Kiri Atas -->
-            <svg class="absolute top-[18%] -left-3 w-8 h-8 text-royal/70 drop-shadow animate-spin-ball" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="absolute top-[18%] -left-3 w-8 h-8 text-royal/65 drop-shadow animate-spin-ball" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2.2a7.77 7.77 0 0 1 4.1 1.16l-1.5 1.88-2.6-.88-2.6.88-1.5-1.88A7.77 7.77 0 0 1 12 4.2zM9.7 8.4l2.3-.78 2.3.78.9 2.6-1.9 1.9h-2.6l-1.9-1.9zM5.6 7.9l1.2 1.5-.6 2.2-1.8.8a7.8 7.8 0 0 1 1.2-4.5zm.3 6.5l1.6-.7 1.9 1.9-.6 2.1a7.83 7.83 0 0 1-2.9-3.3zm6.1 5.4a7.7 7.7 0 0 1-2.4-.38l.6-2h3.6l.6 2a7.7 7.7 0 0 1-2.4.38zm3.2-2.1l-.6-2.1 1.9-1.9 1.6.7a7.83 7.83 0 0 1-2.9 3.3zm3.6-5.3l-1.8-.8-.6-2.2 1.2-1.5a7.8 7.8 0 0 1 1.2 4.5z"/>
             </svg>
             <!-- Kanan Atas -->
-            <svg class="absolute top-[30%] -right-3 w-7 h-7 text-cyanaccent/80 drop-shadow animate-spin-ball-rev" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="absolute top-[30%] -right-3 w-7 h-7 text-cyanaccent/85 drop-shadow animate-spin-ball-rev" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2.2a7.77 7.77 0 0 1 4.1 1.16l-1.5 1.88-2.6-.88-2.6.88-1.5-1.88A7.77 7.77 0 0 1 12 4.2zM9.7 8.4l2.3-.78 2.3.78.9 2.6-1.9 1.9h-2.6l-1.9-1.9zM5.6 7.9l1.2 1.5-.6 2.2-1.8.8a7.8 7.8 0 0 1 1.2-4.5zm.3 6.5l1.6-.7 1.9 1.9-.6 2.1a7.83 7.83 0 0 1-2.9-3.3zm6.1 5.4a7.7 7.7 0 0 1-2.4-.38l.6-2h3.6l.6 2a7.7 7.7 0 0 1-2.4.38zm3.2-2.1l-.6-2.1 1.9-1.9 1.6.7a7.83 7.83 0 0 1-2.9 3.3zm3.6-5.3l-1.8-.8-.6-2.2 1.2-1.5a7.8 7.8 0 0 1 1.2 4.5z"/>
             </svg>
             <!-- Kiri Bawah -->
-            <svg class="absolute bottom-[22%] -left-3.5 w-9 h-9 text-navy/40 drop-shadow animate-spin-ball-rev" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="absolute bottom-[22%] -left-3.5 w-9 h-9 text-dusty/45 drop-shadow animate-spin-ball-rev" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2.2a7.77 7.77 0 0 1 4.1 1.16l-1.5 1.88-2.6-.88-2.6.88-1.5-1.88A7.77 7.77 0 0 1 12 4.2zM9.7 8.4l2.3-.78 2.3.78.9 2.6-1.9 1.9h-2.6l-1.9-1.9zM5.6 7.9l1.2 1.5-.6 2.2-1.8.8a7.8 7.8 0 0 1 1.2-4.5zm.3 6.5l1.6-.7 1.9 1.9-.6 2.1a7.83 7.83 0 0 1-2.9-3.3zm6.1 5.4a7.7 7.7 0 0 1-2.4-.38l.6-2h3.6l.6 2a7.7 7.7 0 0 1-2.4.38zm3.2-2.1l-.6-2.1 1.9-1.9 1.6.7a7.83 7.83 0 0 1-2.9 3.3zm3.6-5.3l-1.8-.8-.6-2.2 1.2-1.5a7.8 7.8 0 0 1 1.2 4.5z"/>
             </svg>
             <!-- Kanan Bawah -->
-            <svg class="absolute bottom-[34%] -right-3 w-8 h-8 text-royal/60 drop-shadow animate-spin-ball" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="absolute bottom-[34%] -right-3 w-8 h-8 text-royal/55 drop-shadow animate-spin-ball" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2.2a7.77 7.77 0 0 1 4.1 1.16l-1.5 1.88-2.6-.88-2.6.88-1.5-1.88A7.77 7.77 0 0 1 12 4.2zM9.7 8.4l2.3-.78 2.3.78.9 2.6-1.9 1.9h-2.6l-1.9-1.9zM5.6 7.9l1.2 1.5-.6 2.2-1.8.8a7.8 7.8 0 0 1 1.2-4.5zm.3 6.5l1.6-.7 1.9 1.9-.6 2.1a7.83 7.83 0 0 1-2.9-3.3zm6.1 5.4a7.7 7.7 0 0 1-2.4-.38l.6-2h3.6l.6 2a7.7 7.7 0 0 1-2.4.38zm3.2-2.1l-.6-2.1 1.9-1.9 1.6.7a7.83 7.83 0 0 1-2.9 3.3zm3.6-5.3l-1.8-.8-.6-2.2 1.2-1.5a7.8 7.8 0 0 1 1.2 4.5z"/>
             </svg>
         </div>
@@ -228,60 +258,73 @@
             </div>
         </button>
 
-        <!-- TOMBOL ADMIN TERSEMBUNYI (MUNCUL JIKA ?admin=1 ATAU KETUK 5x JUDUL) -->
+        <!-- TOMBOL ADMIN TERSEMBUNYI -->
         <button id="admin-fab" type="button" aria-label="Buka Panel Admin" class="hidden fixed top-4 left-4 z-40 w-10 h-10 rounded-full bg-royal text-white shadow-lg border-2 border-white flex items-center justify-center hover:scale-105 transition">
             <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
 
-        <!-- SECTION 1: BERANDA / HERO -->
-        <section id="sec-beranda" class="relative bg-gradient-to-b from-navy via-pitchblue to-royal text-white px-6 pt-14 pb-16 text-center overflow-hidden">
-            <div class="absolute inset-x-0 bottom-0 h-10 bg-ice rounded-t-[40px]"></div>
+        <!-- SECTION 1: BERANDA / HERO (NAVY + WAVE DIVIDER) -->
+        <section id="sec-beranda" class="relative bg-gradient-to-b from-navy via-pitchblue to-navy text-white px-6 pt-14 pb-20 text-center overflow-hidden">
+            <!-- Aksen Garis Lingkaran Tengah Lapangan -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full border border-white/10 pointer-events-none"></div>
+
             <div class="relative z-10">
-                <p class="font-arabic text-2xl text-gold-light mb-2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                <p class="reveal font-arabic text-2xl text-gold-light mb-2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
                 <!-- Ketuk 5x teks ini untuk membuka Admin secara rahasia -->
-                <p id="secret-admin-trigger" class="text-[11px] uppercase tracking-[0.25em] text-cyanaccent font-semibold select-none cursor-pointer">
+                <p id="secret-admin-trigger" class="reveal delay-1 text-[11px] uppercase tracking-[0.25em] text-cyanaccent font-semibold select-none cursor-pointer">
                     Walimatul Khitan
                 </p>
 
-                <div class="mx-auto my-6 w-36 h-36 rounded-full p-1 bg-gradient-to-tr from-cyanaccent via-white to-gold shadow-xl">
-                    <img id="hero-photo" src="" alt="Foto Gabriel" class="w-full h-full object-cover rounded-full animate-ken-burns">
+                <!-- Bingkai Arch Foto Hero -->
+                <div class="reveal-zoom delay-1 mx-auto my-6 w-40 h-48 arch-frame p-1.5 bg-gradient-to-tr from-cyanaccent via-white to-gold shadow-xl relative">
+                    <div class="w-full h-full arch-frame overflow-hidden bg-navy">
+                        <img id="hero-photo" src="" alt="Foto Gabriel" class="w-full h-full object-cover animate-ken-burns">
+                    </div>
                 </div>
 
-                <h2 id="hero-child-short" class="font-display text-4xl font-extrabold tracking-tight"></h2>
-                <p id="hero-hijri" class="text-xs text-skywash/90 mt-1.5 font-medium"></p>
+                <h2 id="hero-child-short" class="reveal delay-2 font-display text-4xl font-extrabold tracking-tight"></h2>
+                <p id="hero-hijri" class="reveal delay-2 text-xs text-skywash/90 mt-1.5 font-medium"></p>
 
-                <div class="mt-7 grid grid-cols-4 gap-2.5 max-w-xs mx-auto">
-                    <div class="rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 py-2.5">
+                <!-- Countdown Timer -->
+                <div class="reveal delay-3 mt-7 grid grid-cols-4 gap-2.5 max-w-xs mx-auto">
+                    <div class="rounded-xl bg-white/12 backdrop-blur-sm border border-white/20 py-2.5">
                         <span id="cd-days" class="font-display text-xl font-extrabold block">00</span>
                         <span class="text-[10px] uppercase tracking-wider text-skywash">Hari</span>
                     </div>
-                    <div class="rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 py-2.5">
+                    <div class="rounded-xl bg-white/12 backdrop-blur-sm border border-white/20 py-2.5">
                         <span id="cd-hours" class="font-display text-xl font-extrabold block">00</span>
                         <span class="text-[10px] uppercase tracking-wider text-skywash">Jam</span>
                     </div>
-                    <div class="rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 py-2.5">
+                    <div class="rounded-xl bg-white/12 backdrop-blur-sm border border-white/20 py-2.5">
                         <span id="cd-minutes" class="font-display text-xl font-extrabold block">00</span>
                         <span class="text-[10px] uppercase tracking-wider text-skywash">Menit</span>
                     </div>
-                    <div class="rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 py-2.5">
+                    <div class="rounded-xl bg-white/12 backdrop-blur-sm border border-white/20 py-2.5">
                         <span id="cd-seconds" class="font-display text-xl font-extrabold block">00</span>
                         <span class="text-[10px] uppercase tracking-wider text-skywash">Detik</span>
                     </div>
                 </div>
             </div>
+
+            <!-- SVG Wave Divider (Transisi Lengkung ke Krem) -->
+            <div class="absolute inset-x-0 bottom-0 leading-none pointer-events-none">
+                <svg viewBox="0 0 1440 120" class="w-full h-12 fill-cream" preserveAspectRatio="none">
+                    <path d="M0,64 C240,120 480,0 720,64 C960,120 1200,16 1440,64 L1440,120 L0,120 Z"></path>
+                </svg>
+            </div>
         </section>
 
         <!-- SECTION 2: PROFIL ANAK -->
-        <section id="sec-profil" class="story-scene px-5 -mt-4 relative z-20 scroll-mt-6">
-            <div class="paper-card rounded-3xl p-6 text-center border border-skywash">
-                <div class="w-10 h-10 mx-auto rounded-full bg-skywash text-royal flex items-center justify-center mb-3">
+        <section id="sec-profil" class="px-5 pt-4 relative z-20 scroll-mt-6">
+            <div class="reveal paper-card rounded-3xl p-6 text-center border border-skywash">
+                <div class="w-11 h-11 mx-auto rounded-full bg-ice text-royal flex items-center justify-center mb-3 animate-sway">
                     <i data-lucide="trophy" class="w-5 h-5"></i>
                 </div>
                 <p class="text-xs font-semibold uppercase tracking-widest text-royal">Assalamu'alaikum Wr. Wb.</p>
                 <p class="text-sm text-muted leading-relaxed mt-3">
                     Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan tasyakuran khitan putra kami:
                 </p>
-                <div class="mt-5 py-4 px-3 rounded-2xl bg-gradient-to-br from-ice to-skywash/60 border border-skywash">
+                <div class="reveal-zoom delay-1 mt-5 py-5 px-4 rounded-2xl bg-gradient-to-br from-ice to-skywash/60 border border-skywash">
                     <h3 id="child-full-name" class="font-display text-2xl font-extrabold text-navy"></h3>
                     <p id="child-order" class="text-xs text-royal font-semibold mt-1.5"></p>
                     <p class="text-sm font-bold text-navy mt-1">
@@ -292,9 +335,9 @@
         </section>
 
         <!-- SECTION 3: WAKTU & LOKASI -->
-        <section id="sec-acara" class="story-scene px-5 mt-6 scroll-mt-6">
-            <div class="paper-card rounded-3xl overflow-hidden border border-skywash">
-                <div class="bg-gradient-to-r from-navy to-royal text-white px-6 py-4 flex items-center justify-between">
+        <section id="sec-acara" class="px-5 mt-6 scroll-mt-6">
+            <div class="reveal paper-card rounded-3xl overflow-hidden border border-skywash">
+                <div class="bg-gradient-to-r from-navy via-pitchblue to-navy text-white px-6 py-4 flex items-center justify-between">
                     <div>
                         <p class="text-[10px] uppercase tracking-widest text-cyanaccent font-semibold">Kick-Off Acara</p>
                         <h3 class="font-display text-lg font-bold">Waktu &amp; Lokasi</h3>
@@ -302,8 +345,8 @@
                     <i data-lucide="calendar-check-2" class="w-6 h-6 text-cyanaccent"></i>
                 </div>
                 <div class="p-6 space-y-5">
-                    <div class="flex items-start gap-3.5">
-                        <div class="w-10 h-10 shrink-0 rounded-xl bg-skywash text-royal flex items-center justify-center">
+                    <div class="reveal delay-1 flex items-start gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-ice text-royal flex items-center justify-center">
                             <i data-lucide="calendar" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -313,8 +356,8 @@
                         </div>
                     </div>
                     <div class="border-t border-dashed border-skywash"></div>
-                    <div class="flex items-start gap-3.5">
-                        <div class="w-10 h-10 shrink-0 rounded-xl bg-skywash text-royal flex items-center justify-center">
+                    <div class="reveal delay-2 flex items-start gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-ice text-royal flex items-center justify-center">
                             <i data-lucide="map-pin" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -323,42 +366,56 @@
                             <p id="venue-address" class="text-xs text-muted leading-relaxed mt-0.5"></p>
                         </div>
                     </div>
-                    <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-royal text-white font-display font-semibold text-sm hover:bg-navy transition shadow-md">
+                    <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer" class="reveal delay-3 w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-royal text-white font-display font-semibold text-sm hover:bg-navy transition shadow-md">
                         <i data-lucide="navigation" class="w-4 h-4"></i>
-                        Petunjuk Arah Google Maps
+                        Lihat Lokasi (Google Maps)
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 4: DOA & HARAPAN (QS. AS-SAFFAT: 100) -->
-        <section id="sec-doa" class="story-scene px-5 mt-6 scroll-mt-6">
-            <div class="rounded-3xl bg-gradient-to-br from-navy to-pitchblue text-white p-6 text-center shadow-lg relative overflow-hidden">
-                <i data-lucide="sparkles" class="w-6 h-6 text-gold-light mx-auto mb-3"></i>
-                <h3 class="font-display text-lg font-bold mb-2">Doa untuk Putra Kami</h3>
-                <p class="font-arabic text-2xl leading-loose text-gold-light mb-3">
+        <!-- SECTION 4: DOA & HARAPAN (QS. AS-SAFFAT: 100) DENGAN WAVE ATAS & BAWAH -->
+        <section id="sec-doa" class="relative mt-8 scroll-mt-6 bg-gradient-to-br from-navy via-pitchblue to-navy text-white pt-14 pb-16 px-6 text-center overflow-hidden">
+            <!-- Wave Atas -->
+            <div class="absolute inset-x-0 top-0 leading-none rotate-180 pointer-events-none">
+                <svg viewBox="0 0 1440 120" class="w-full h-10 fill-cream" preserveAspectRatio="none">
+                    <path d="M0,64 C240,120 480,0 720,64 C960,120 1200,16 1440,64 L1440,120 L0,120 Z"></path>
+                </svg>
+            </div>
+
+            <div class="relative z-10">
+                <i data-lucide="sparkles" class="reveal w-6 h-6 text-gold-light mx-auto mb-3"></i>
+                <h3 class="reveal delay-1 font-display text-lg font-bold mb-2">Doa untuk Putra Kami</h3>
+                <p class="reveal delay-1 font-arabic text-2xl leading-loose text-gold-light mb-3">
                     رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ
                 </p>
-                <p class="text-xs text-skywash/95 leading-relaxed italic">
+                <p class="reveal delay-2 text-xs text-skywash/95 leading-relaxed italic">
                     "Ya Tuhanku, anugerahkanlah kepadaku (seorang anak) yang termasuk orang-orang yang saleh." (QS. As-Saffat: 100)
                 </p>
-                <p class="text-xs text-skywash/85 leading-relaxed mt-3">
+                <p class="reveal delay-3 text-xs text-skywash/85 leading-relaxed mt-3">
                     Semoga <span id="doa-child-name" class="font-bold text-white">Gabriel</span> tumbuh menjadi anak yang sehat, cerdas, pemberani, berbakti kepada orang tua, serta berguna bagi agama, nusa, dan bangsa.
                 </p>
+            </div>
+
+            <!-- Wave Bawah -->
+            <div class="absolute inset-x-0 bottom-0 leading-none pointer-events-none">
+                <svg viewBox="0 0 1440 120" class="w-full h-10 fill-cream" preserveAspectRatio="none">
+                    <path d="M0,64 C240,120 480,0 720,64 C960,120 1200,16 1440,64 L1440,120 L0,120 Z"></path>
+                </svg>
             </div>
         </section>
 
         <!-- SECTION 5: TANDA KASIH -->
-        <section id="sec-hadiah" class="story-scene px-5 mt-6 scroll-mt-6">
-            <div class="paper-card rounded-3xl p-6 border border-skywash text-center">
-                <div class="w-10 h-10 mx-auto rounded-full bg-skywash text-royal flex items-center justify-center mb-3">
+        <section id="sec-hadiah" class="px-5 mt-6 scroll-mt-6">
+            <div class="reveal paper-card rounded-3xl p-6 border border-skywash text-center">
+                <div class="w-10 h-10 mx-auto rounded-full bg-ice text-royal flex items-center justify-center mb-3">
                     <i data-lucide="gift" class="w-5 h-5"></i>
                 </div>
                 <h3 class="font-display text-lg font-bold text-navy">Tanda Kasih</h3>
                 <p class="text-xs text-muted mt-1 leading-relaxed">
                     Doa restu Anda adalah karunia terindah bagi kami. Namun jika Bapak/Ibu/Saudara/i ingin memberikan tanda kasih, dapat melalui:
                 </p>
-                <div class="mt-4 rounded-2xl bg-gradient-to-br from-navy to-royal text-white p-5 text-left">
+                <div class="reveal-zoom delay-1 mt-4 rounded-2xl bg-gradient-to-br from-navy via-pitchblue to-royal text-white p-5 text-left shadow-lg">
                     <div class="flex items-center justify-between mb-4">
                         <span id="bank-name" class="font-display font-extrabold text-lg tracking-wider"></span>
                         <i data-lucide="credit-card" class="w-5 h-5 text-cyanaccent"></i>
@@ -374,10 +431,10 @@
         </section>
 
         <!-- SECTION 6: UCAPAN & KONFIRMASI KEHADIRAN (RSVP) -->
-        <section id="sec-rsvp" class="story-scene px-5 mt-6 scroll-mt-6">
-            <div class="paper-card rounded-3xl p-6 border border-skywash">
+        <section id="sec-rsvp" class="px-5 mt-6 scroll-mt-6">
+            <div class="reveal paper-card rounded-3xl p-6 border border-skywash">
                 <div class="text-center">
-                    <div class="w-10 h-10 mx-auto rounded-full bg-skywash text-royal flex items-center justify-center mb-3">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-ice text-royal flex items-center justify-center mb-3">
                         <i data-lucide="message-square-heart" class="w-5 h-5"></i>
                     </div>
                     <h3 class="font-display text-lg font-bold text-navy">Ucapan &amp; RSVP</h3>
@@ -423,7 +480,7 @@
         </section>
 
         <!-- FOOTER -->
-        <footer class="mt-10 px-6 text-center text-muted">
+        <footer class="reveal mt-10 px-6 text-center text-muted">
             <p class="text-xs">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
             <p class="font-display font-bold text-navy mt-3">Wassalamu'alaikum Wr. Wb.</p>
             <p id="footer-family" class="text-xs font-semibold text-royal mt-1"></p>
@@ -431,7 +488,6 @@
             <!-- Vendor Branding & Copyright Badge (Paling Bawah) -->
             <div class="mt-6 pt-5 border-t border-navy/15">
                 <div class="inline-flex flex-col items-center bg-gradient-to-b from-white/95 to-skywash/80 border border-gold/50 rounded-2xl px-5 py-3.5 shadow-sm max-w-full">
-                    <!-- Emblem / Monogram Brand -->
                     <div class="flex items-center gap-2 mb-1">
                         <span class="w-5 h-[1px] bg-gold/80"></span>
                         <span class="w-5 h-5 rounded-full bg-navy text-gold-light flex items-center justify-center shadow-xs">
@@ -440,7 +496,6 @@
                         <span class="w-5 h-[1px] bg-gold/80"></span>
                     </div>
 
-                    <!-- Brand Title -->
                     <p class="font-display font-bold text-sm tracking-[0.16em] text-navy uppercase">
                         S.A.H WEDDING
                     </p>
@@ -448,7 +503,6 @@
                         Digital Wedding Invitation
                     </p>
 
-                    <!-- Kontak WhatsApp Owner -->
                     <a href="https://wa.me/6282280688504?text=Halo%20Admin%20S.A.H%20WEDDING%2C%20saya%20tertarik%20pesan%20undangan%20digital."
                        target="_blank"
                        rel="noopener noreferrer"
@@ -457,10 +511,8 @@
                         <span>WA: 0822-8068-8504</span>
                     </a>
 
-                    <!-- Divider -->
                     <div class="w-24 h-[1px] bg-navy/15 my-2.5"></div>
 
-                    <!-- Copyright -->
                     <p class="text-[10px] text-muted leading-relaxed">
                         © 2026 <strong class="text-navy font-semibold">S.A.H WEDDING</strong> | Digital Wedding Invitation<br>
                         All Rights Reserved.
@@ -470,7 +522,7 @@
         </footer>
     </main>
 
-    <!-- NAVIGASI MENU BAWAH (PINDAH ANTAR SLIDE) -->
+    <!-- NAVIGASI MENU BAWAH -->
     <nav aria-label="Navigasi Slide Undangan" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[96%] max-w-[440px] bg-navy/92 backdrop-blur-md text-white rounded-2xl border border-cyanaccent/30 shadow-2xl px-1.5 py-2 flex items-center justify-around">
         <a href="#sec-beranda" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
             <i data-lucide="home" class="w-4 h-4 text-cyanaccent"></i>
@@ -658,11 +710,13 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // Scroll Reveal
+        // Scroll Reveal (AOS Style)
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.story-scene').forEach(el => observer.observe(el));
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('in-view');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal, .reveal-zoom').forEach(el => observer.observe(el));
 
         // Salin Rekening
         document.getElementById('copy-bank-btn').addEventListener('click', () => {
