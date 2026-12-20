@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walimatul Khitan — Muhammad Rayyan</title>
+    <meta name="description" content="Undangan Digital Walimatul Khitan Tema Sepak Bola">
+
+    <!-- Google Fonts: Amiri (Arabic), Outfit (Sporty Modern), Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Outfit"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        ice: '#F0F6FF',
+                        skywash: '#DCEBFF',
+                        pitchblue: '#1E40AF',
+                        royal: '#1D4ED8',
+                        navy: '#0B1F3A',
+                        cyanaccent: '#38BDF8',
+                        gold: {
+                            light: '#FDE68A',
+                            DEFAULT: '#D4AF37',
+                            dark: '#926F1D'
+                        },
+                        muted: '#475569'
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 22s ease-in-out infinite alternate',
+                        'float-slow': 'floatSlow 5s ease-in-out infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                        'pulse-soft': 'pulseSoft 3.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        kenBurns: {
+                            '0%': { transform: 'scale(1) translate(0px, 0px)' },
+                            '100%': { transform: 'scale(1.07) translate(-4px, -4px)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '0.9', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.03)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B1F3A;
+            background-image:
+                radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.22) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(29, 78, 216, 0.35) 0px, transparent 55%),
+                linear-gradient(135deg, #0F2B52 0%, #091930 100%);
+            color: #0B1F3A;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Pola halus garis lapangan bola di background */
+        .pitch-pattern {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        .paper-card {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 14px 36px -8px rgba(11, 31, 58, 0.22);
+        }
+
+        .story-scene {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .story-scene.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #cover-screen {
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
+        }
+        #cover-screen.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-playing span:nth-child(1) { animation: eqBar 0.8s ease-in-out infinite; }
+        .eq-playing span:nth-child(2) { animation: eqBar 0.6s ease-in-out infinite 0.2s; }
+        .eq-playing span:nth-child(3) { animation: eqBar 0.9s ease-in-out infinite 0.4s; }
+    </style>
+
+    <!-- =========================================================== -->
+    <!-- KONFIGURASI UNDANGAN (MUDAH DIEDIT)                         -->
+    <!-- =========================================================== -->
+    <script id="embedded-config-json" type="application/json">
+{
+  "childShort": "Rayyan",
+  "childFull": "Muhammad Rayyan Al-Fatih",
+  "childOrder": "Putra Pertama dari",
+  "fatherName": "Bpk. Jamal",
+  "motherName": "Ibu Rusilawati",
+  "hijriDate": "18 Rajab 1448 H",
+  "dateFormatted": "Ahad, 27 Desember 2026",
+  "isoDate": "2026-12-27T08:00:00+07:00",
+  "eventTime": "Pukul 08.00 WIB s.d. Selesai",
+  "venueName": "Kediaman Keluarga",
+  "venueAddress": "Jl. Raya Pantai Teritip RT 06 Dusun II Kp. Lama, Desa Air Nyatoh",
+  "mapsUrl": "https://maps.app.goo.gl/TN6M9mitYmuEfXj48",
+  "bankName": "BRI",
+  "bankNumber": "1234-5678-9012-3456",
+  "bankHolder": "Jamal",
+  "giftAddress": "Jl. Raya Pantai Teritip RT 06 Dusun II Kp. Lama, Desa Air Nyatoh",
+  "mp3Url": "./musik.mp3",
+  "coverImageUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80"
+}
+    </script>
+</head>
+<body class="pitch-pattern min-h-screen flex justify-center">
+
+    <!-- AUDIO ELEMENT (Ganti src dengan file mp3 Anda) -->
+    <audio id="bg-audio" loop preload="none">
+        <source id="audio-source-tag" src="./musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- =========================================================== -->
+    <!-- COVER SCREEN (LAYAR PEMBUKA)                                -->
+    <!-- =========================================================== -->
+    <div id="cover-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-navy via-pitchblue to-navy text-white overflow-hidden">
+        <!-- Dekorasi Bola SVG Besar Samar -->
+        <svg class="absolute -top-16 -right-16 w-72 h-72 text-white/10 animate-spin-slow pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 7l3.5 2.5-1.3 4.2H9.8L8.5 9.5 12 7z"/>
+            <path d="M12 2v5M19 8.5l-3.5 1M17.5 19l-3.3-5.3M6.5 19l3.3-5.3M5 8.5l3.5 1"/>
+        </svg>
+        <svg class="absolute -bottom-20 -left-20 w-80 h-80 text-cyanaccent/10 animate-spin-slow pointer-events-none" style="animation-direction: reverse;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 7l3.5 2.5-1.3 4.2H9.8L8.5 9.5 12 7z"/>
+        </svg>
+
+        <div class="relative z-10 w-full max-w-md px-6 text-center flex flex-col items-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cyanaccent/30 text-cyanaccent text-xs font-semibold tracking-widest uppercase mb-5 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-cyanaccent animate-pulse"></span>
+                Walimatul Khitan
+            </div>
+
+            <!-- Bingkai Foto Bulat dengan Cincin Biru-Emas -->
+            <div class="relative w-44 h-44 mb-6 animate-float-slow">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyanaccent via-white to-gold p-1 shadow-2xl shadow-cyanaccent/30">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-navy">
+                        <img id="cover-photo" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80" alt="Foto Khitanan" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- Lencana Bola -->
+                <div class="absolute -bottom-1 -right-1 w-11 h-11 rounded-full bg-white text-navy flex items-center justify-center shadow-lg border-2 border-royal">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2.2a7.77 7.77 0 0 1 4.1 1.16l-1.5 1.88-2.6-.88-2.6.88-1.5-1.88A7.77 7.77 0 0 1 12 4.2zM9.7 8.4l2.3-.78 2.3.78.9 2.6-1.9 1.9h-2.6l-1.9-1.9zM5.6 7.9l1.2 1.5-.6 2.2-1.8.8a7.8 7.8 0 0 1 1.2-4.5zm.3 6.5l1.6-.7 1.9 1.9-.6 2.1a7.83 7.83 0 0 1-2.9-3.3zm6.1 5.4a7.7 7.7 0 0 1-2.4-.38l.6-2h3.6l.6 2a7.7 7.7 0 0 1-2.4.38zm3.2-2.1l-.6-2.1 1.9-1.9 1.6.7a7.83 7.83 0 0 1-2.9 3.3zm3.6-5.3l-1.8-.8-.6-2.2 1.2-1.5a7.8 7.8 0 0 1 1.2 4.5z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h1 id="cover-name" class="font-display text-4xl font-extrabold tracking-tight text-white drop-shadow">
+                Muhammad Rayyan
+            </h1>
+            <p id="cover-date" class="text-skywash/90 text-sm mt-2 font-medium">
+                Ahad, 27 Desember 2026
+            </p>
+
+            <!-- Kotak Nama Tamu -->
+            <div class="mt-7 w-full max-w-xs rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md p-4">
+                <p class="text-[11px] uppercase tracking-widest text-skywash/80">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <p id="guest-name" class="font-display text-lg font-bold text-white mt-1">Tamu Undangan</p>
+            </div>
+
+            <button id="open-invitation-btn" type="button" class="mt-6 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-cyanaccent to-royal text-white font-display font-bold text-sm tracking-wide shadow-xl shadow-cyanaccent/30 hover:scale-105 active:scale-95 transition">
+                <i data-lucide="mail-open" class="w-4 h-4"></i>
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- KONTEN UTAMA (TAMPILAN MOBILE-FIRST 460px)                  -->
+    <!-- =========================================================== -->
+    <main class="relative w-full max-w-[460px] min-h-screen bg-ice shadow-2xl overflow-hidden pb-24">
+
+        <!-- TOMBOL MUSIK MELAYANG -->
+        <button id="music-toggle" type="button" aria-label="Putar atau hentikan musik" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-navy text-white shadow-lg border-2 border-cyanaccent flex items-center justify-center hover:scale-105 transition">
+            <div id="eq-icon" class="flex items-end gap-0.5 h-3.5">
+                <span class="w-1 bg-cyanaccent rounded-full h-1"></span>
+                <span class="w-1 bg-cyanaccent rounded-full h-2.5"></span>
+                <span class="w-1 bg-cyanaccent rounded-full h-1.5"></span>
+            </div>
+        </button>
+
+        <!-- SECTION 1: HERO -->
+        <section class="relative bg-gradient-to-b from-navy via-pitchblue to-royal text-white px-6 pt-12 pb-16 text-center overflow-hidden">
+            <!-- Garis Tengah Lapangan Dekoratif -->
+            <div class="absolute inset-x-0 bottom-0 h-10 bg-ice rounded-t-[40px]"></div>
+            <div class="absolute top-6 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full border border-white/10 pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <p class="font-arabic text-2xl text-gold-light mb-2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                <p class="text-[11px] uppercase tracking-[0.25em] text-cyanaccent font-semibold">Walimatul Khitan</p>
+
+                <div class="mx-auto my-6 w-36 h-36 rounded-full p-1 bg-gradient-to-tr from-cyanaccent via-white to-gold shadow-xl">
+                    <img id="hero-photo" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80" alt="Rayyan" class="w-full h-full object-cover rounded-full animate-ken-burns">
+                </div>
+
+                <h2 id="hero-child-short" class="font-display text-4xl font-extrabold tracking-tight">Rayyan</h2>
+                <p id="hero-hijri" class="text-xs text-skywash/90 mt-1.5 font-medium">18 Rajab 1448 H • Ahad, 27 Desember 2026</p>
+
+                <!-- Countdown Timer -->
+                <div class="mt-7 grid grid-cols-4 gap-2.5 max-w-xs mx-auto">
+                    <div class="rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 py-2.5">
+                        <span id="cd-days" class="font-display text-xl font-extrabold block">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-skywash">Hari</span>
+                    </div>
+                    <div class="rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 py-2.5">
+                        <span id="cd-hours" class="font-display text-xl font-extrabold block">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-skywash">Jam</span>
+                    </div>
+                    <div class="rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 py-2.5">
+                        <span id="cd-minutes" class="font-display text-xl font-extrabold block">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-skywash">Menit</span>
+                    </div>
+                    <div class="rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 py-2.5">
+                        <span id="cd-seconds" class="font-display text-xl font-extrabold block">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-skywash">Detik</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PROFIL ANAK -->
+        <section class="story-scene px-5 -mt-4 relative z-20">
+            <div class="paper-card rounded-3xl p-6 text-center border border-skywash">
+                <div class="w-10 h-10 mx-auto rounded-full bg-skywash text-royal flex items-center justify-center mb-3">
+                    <i data-lucide="trophy" class="w-5 h-5"></i>
+                </div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-royal">Assalamu'alaikum Wr. Wb.</p>
+                <p class="text-sm text-muted leading-relaxed mt-3">
+                    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan tasyakuran khitan putra kami:
+                </p>
+
+                <div class="mt-5 py-4 px-3 rounded-2xl bg-gradient-to-br from-ice to-skywash/60 border border-skywash">
+                    <h3 id="child-full-name" class="font-display text-2xl font-extrabold text-navy">
+                        Muhammad Rayyan Al-Fatih
+                    </h3>
+                    <p id="child-order" class="text-xs text-royal font-semibold mt-1.5">Putra Pertama dari</p>
+                    <p class="text-sm font-bold text-navy mt-1">
+                        <span id="father-name">Bpk. Jamal</span> &amp; <span id="mother-name">Ibu Rusilawati</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: WAKTU & LOKASI (GAYA TIKET PERTANDINGAN) -->
+        <section class="story-scene px-5 mt-6">
+            <div class="paper-card rounded-3xl overflow-hidden border border-skywash">
+                <div class="bg-gradient-to-r from-navy to-royal text-white px-6 py-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-cyanaccent font-semibold">Kick-Off Acara</p>
+                        <h3 class="font-display text-lg font-bold">Waktu &amp; Lokasi</h3>
+                    </div>
+                    <i data-lucide="calendar-check-2" class="w-6 h-6 text-cyanaccent"></i>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-skywash text-royal flex items-center justify-center">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-muted font-medium">Hari &amp; Tanggal</p>
+                            <p id="event-date" class="font-display font-bold text-navy text-base">Ahad, 27 Desember 2026</p>
+                            <p id="event-time" class="text-xs text-royal font-semibold mt-0.5">Pukul 08.00 WIB s.d. Selesai</p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-dashed border-skywash"></div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-skywash text-royal flex items-center justify-center">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-muted font-medium">Lokasi Acara</p>
+                            <p id="venue-name" class="font-display font-bold text-navy text-base">Kediaman Keluarga</p>
+                            <p id="venue-address" class="text-xs text-muted leading-relaxed mt-0.5">
+                                Jl. Raya Pantai Teritip RT 06 Dusun II Kp. Lama, Desa Air Nyatoh
+                            </p>
+                        </div>
+                    </div>
+
+                    <a id="maps-link" href="https://maps.app.goo.gl/TN6M9mitYmuEfXj48" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-royal text-white font-display font-semibold text-sm hover:bg-navy transition shadow-md">
+                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                        Petunjuk Arah Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DOA & HARAPAN -->
+        <section class="story-scene px-5 mt-6">
+            <div class="rounded-3xl bg-gradient-to-br from-navy to-pitchblue text-white p-6 text-center shadow-lg">
+                <i data-lucide="sparkles" class="w-6 h-6 text-gold-light mx-auto mb-3"></i>
+                <h3 class="font-display text-lg font-bold mb-2">Doa untuk Putra Kami</h3>
+                <p class="font-arabic text-xl leading-loose text-gold-light mb-3">
+                    رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ
+                </p>
+                <p class="text-xs text-skywash/90 leading-relaxed italic">
+                    "Ya Tuhanku, anugerahkanlah kepadaku (seorang anak) yang termasuk orang-orang yang saleh." (QS. As-Saffat: 100)
+                </p>
+                <p class="text-xs text-skywash/80 leading-relaxed mt-3">
+                    Semoga <span id="doa-child-name" class="font-bold text-white">Rayyan</span> tumbuh menjadi anak yang sehat, cerdas, pemberani, berbakti kepada orang tua, serta berguna bagi agama, nusa, dan bangsa.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 5: TANDA KASIH (AMPLOP DIGITAL) -->
+        <section class="story-scene px-5 mt-6">
+            <div class="paper-card rounded-3xl p-6 border border-skywash text-center">
+                <div class="w-10 h-10 mx-auto rounded-full bg-skywash text-royal flex items-center justify-center mb-3">
+                    <i data-lucide="gift" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-navy">Tanda Kasih</h3>
+                <p class="text-xs text-muted mt-1 leading-relaxed">
+                    Doa restu Anda merupakan karunia terindah bagi kami. Namun jika Bapak/Ibu/Saudara/i ingin memberikan tanda kasih, dapat melalui:
+                </p>
+
+                <div class="mt-4 rounded-2xl bg-gradient-to-br from-navy to-royal text-white p-5 text-left relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="bank-name" class="font-display font-extrabold text-lg tracking-wider">BRI</span>
+                        <i data-lucide="credit-card" class="w-5 h-5 text-cyanaccent"></i>
+                    </div>
+                    <p id="bank-number" class="font-display text-lg font-bold tracking-widest">1234-5678-9012-3456</p>
+                    <p class="text-xs text-skywash mt-1">a.n. <span id="bank-holder">Jamal</span></p>
+                    <button id="copy-bank-btn" type="button" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span id="copy-bank-text">Salin Nomor</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: UCAPAN & DOA (RSVP) -->
+        <section class="story-scene px-5 mt-6">
+            <div class="paper-card rounded-3xl p-6 border border-skywash">
+                <h3 class="font-display text-lg font-bold text-navy text-center">Ucapan &amp; Konfirmasi Kehadiran</h3>
+                <form id="rsvp-form" class="mt-4 space-y-3">
+                    <input id="rsvp-name" type="text" required placeholder="Nama Anda" class="w-full px-4 py-2.5 rounded-xl bg-ice border border-skywash text-sm focus:outline-none focus:ring-2 focus:ring-royal">
+                    <select id="rsvp-status" class="w-full px-4 py-2.5 rounded-xl bg-ice border border-skywash text-sm focus:outline-none focus:ring-2 focus:ring-royal">
+                        <option value="Hadir">InsyaAllah Hadir</option>
+                        <option value="Ragu">Masih Ragu</option>
+                        <option value="Tidak Hadir">Berhalangan Hadir</option>
+                    </select>
+                    <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan ucapan & doa terbaik untuk Rayyan..." class="w-full px-4 py-2.5 rounded-xl bg-ice border border-skywash text-sm focus:outline-none focus:ring-2 focus:ring-royal"></textarea>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-royal text-white font-display font-bold text-sm hover:bg-navy transition shadow-md">
+                        Kirim Ucapan
+                    </button>
+                </form>
+
+                <div id="wishes-list" class="mt-5 space-y-2.5 max-h-60 overflow-y-auto no-scrollbar">
+                    <div class="p-3.5 rounded-xl bg-ice border border-skywash">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-navy">Keluarga Besar</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Hadir</span>
+                        </div>
+                        <p class="text-xs text-muted mt-1">Barakallahu fiik, semoga Rayyan menjadi anak saleh dan kebanggaan orang tua!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="mt-10 px-6 text-center text-muted">
+            <p class="text-xs">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+            <p class="font-display font-bold text-navy mt-3">Wassalamu'alaikum Wr. Wb.</p>
+            <p id="footer-family" class="text-xs font-semibold text-royal mt-1">Keluarga Bpk. Jamal &amp; Ibu Rusilawati</p>
+        </footer>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Load Config dari JSON
+        const config = JSON.parse(document.getElementById('embedded-config-json').textContent);
+
+        document.getElementById('cover-name').textContent = config.childFull;
+        document.getElementById('cover-date').textContent = config.dateFormatted;
+        document.getElementById('cover-photo').src = config.coverImageUrl;
+        document.getElementById('hero-photo').src = config.coverImageUrl;
+        document.getElementById('hero-child-short').textContent = config.childShort;
+        document.getElementById('hero-hijri').textContent = `${config.hijriDate} • ${config.dateFormatted}`;
+        document.getElementById('child-full-name').textContent = config.childFull;
+        document.getElementById('child-order').textContent = config.childOrder;
+        document.getElementById('father-name').textContent = config.fatherName;
+        document.getElementById('mother-name').textContent = config.motherName;
+        document.getElementById('doa-child-name').textContent = config.childShort;
+        document.getElementById('event-date').textContent = config.dateFormatted;
+        document.getElementById('event-time').textContent = config.eventTime;
+        document.getElementById('venue-name').textContent = config.venueName;
+        document.getElementById('venue-address').textContent = config.venueAddress;
+        document.getElementById('maps-link').href = config.mapsUrl;
+        document.getElementById('bank-name').textContent = config.bankName;
+        document.getElementById('bank-number').textContent = config.bankNumber;
+        document.getElementById('bank-holder').textContent = config.bankHolder;
+        document.getElementById('footer-family').textContent = `Keluarga ${config.fatherName} & ${config.motherName}`;
+        document.getElementById('audio-source-tag').src = config.mp3Url;
+
+        // Ambil nama tamu dari URL (?to=Nama+Tamu)
+        const params = new URLSearchParams(window.location.search);
+        const guest = params.get('to');
+        if (guest) {
+            document.getElementById('guest-name').textContent = guest;
+        }
+
+        // Buka Undangan & Putar Musik
+        const audio = document.getElementById('bg-audio');
+        const eqIcon = document.getElementById('eq-icon');
+        let isPlaying = false;
+
+        function playAudio() {
+            audio.play().then(() => {
+                isPlaying = true;
+                eqIcon.classList.add('eq-playing');
+            }).catch(() => {});
+        }
+
+        document.getElementById('open-invitation-btn').addEventListener('click', () => {
+            document.getElementById('cover-screen').classList.add('opened');
+            playAudio();
+        });
+
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                eqIcon.classList.remove('eq-playing');
+            } else {
+                playAudio();
+            }
+        });
+
+        // Countdown Timer
+        const targetDate = new Date(config.isoDate).getTime();
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = Math.max(0, targetDate - now);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('in-view');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.story-scene').forEach(el => observer.observe(el));
+
+        // Salin Nomor Rekening
+        document.getElementById('copy-bank-btn').addEventListener('click', () => {
+            const num = config.bankNumber.replace(/\s|-/g, '');
+            navigator.clipboard.writeText(num).then(() => {
+                const label = document.getElementById('copy-bank-text');
+                label.textContent = 'Tersalin!';
+                setTimeout(() => label.textContent = 'Salin Nomor', 2000);
+            });
+        });
+
+        // Form RSVP & Ucapan (tersimpan di tampilan lokal)
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const status = document.getElementById('rsvp-status').value;
+            const message = document.getElementById('rsvp-message').value.trim();
+            if (!name || !message) return;
+
+            const badgeClass = status === 'Hadir'
+                ? 'bg-emerald-100 text-emerald-700'
+                : status === 'Ragu'
+                    ? 'bg-amber-100 text-amber-700'
+                    : 'bg-slate-200 text-slate-700';
+
+            const item = document.createElement('div');
+            item.className = 'p-3.5 rounded-xl bg-ice border border-skywash';
+            item.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs text-navy"></span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full ${badgeClass} font-semibold"></span>
+                </div>
+                <p class="text-xs text-muted mt-1"></p>
+            `;
+            item.querySelector('span.font-bold').textContent = name;
+            item.querySelector('span.rounded-full').textContent = status;
+            item.querySelector('p').textContent = message;
+
+            document.getElementById('wishes-list').prepend(item);
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
