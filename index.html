@@ -199,9 +199,7 @@
     <!-- KONTEN UTAMA (MOBILE FRAME 460px) -->
     <main class="relative w-full max-w-[460px] min-h-screen bg-ice shadow-2xl overflow-hidden pb-28">
 
-        <!-- =========================================================== -->
-        <!-- ANIMASI BOLA BERPUTAR DI PINGGIR BINGKAI (TAMPIL DI HP)     -->
-        <!-- =========================================================== -->
+        <!-- ANIMASI BOLA BERPUTAR DI PINGGIR BINGKAI (TAMPIL DI HP) -->
         <div class="pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 overflow-hidden">
             <!-- Kiri Atas -->
             <svg class="absolute top-[18%] -left-3 w-8 h-8 text-royal/70 drop-shadow animate-spin-ball" viewBox="0 0 24 24" fill="currentColor">
@@ -375,6 +373,55 @@
             </div>
         </section>
 
+        <!-- SECTION 6: UCAPAN & KONFIRMASI KEHADIRAN (RSVP) -->
+        <section id="sec-rsvp" class="story-scene px-5 mt-6 scroll-mt-6">
+            <div class="paper-card rounded-3xl p-6 border border-skywash">
+                <div class="text-center">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-skywash text-royal flex items-center justify-center mb-3">
+                        <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-navy">Ucapan &amp; RSVP</h3>
+                    <p class="text-xs text-muted mt-1">
+                        Kirimkan doa terbaik serta konfirmasi kehadiran Anda untuk <strong class="text-navy">Gabriel Elwinata</strong>.
+                    </p>
+                </div>
+
+                <!-- Ringkasan Kehadiran -->
+                <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 py-2">
+                        <span id="stat-hadir" class="font-display text-base font-extrabold text-emerald-700 block">1</span>
+                        <span class="text-[10px] font-semibold text-emerald-600">Hadir</span>
+                    </div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 py-2">
+                        <span id="stat-ragu" class="font-display text-base font-extrabold text-amber-700 block">0</span>
+                        <span class="text-[10px] font-semibold text-amber-600">Ragu</span>
+                    </div>
+                    <div class="rounded-xl bg-slate-100 border border-slate-200 py-2">
+                        <span id="stat-tidak" class="font-display text-base font-extrabold text-slate-700 block">0</span>
+                        <span class="text-[10px] font-semibold text-slate-600">Tidak</span>
+                    </div>
+                </div>
+
+                <!-- Form RSVP -->
+                <form id="rsvp-form" class="mt-4 space-y-3">
+                    <input id="rsvp-name" type="text" required placeholder="Nama Anda" class="w-full px-4 py-2.5 rounded-xl bg-ice border border-skywash text-sm focus:outline-none focus:ring-2 focus:ring-royal">
+                    <select id="rsvp-status" class="w-full px-4 py-2.5 rounded-xl bg-ice border border-skywash text-sm focus:outline-none focus:ring-2 focus:ring-royal">
+                        <option value="Hadir">InsyaAllah Hadir</option>
+                        <option value="Ragu">Masih Ragu</option>
+                        <option value="Tidak Hadir">Berhalangan Hadir</option>
+                    </select>
+                    <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan ucapan &amp; doa terbaik untuk Gabriel..." class="w-full px-4 py-2.5 rounded-xl bg-ice border border-skywash text-sm focus:outline-none focus:ring-2 focus:ring-royal"></textarea>
+                    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-royal text-white font-display font-bold text-sm hover:bg-navy transition shadow-md">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        Kirim Ucapan &amp; Konfirmasi
+                    </button>
+                </form>
+
+                <!-- Daftar Ucapan -->
+                <div id="wishes-list" class="mt-5 space-y-2.5 max-h-64 overflow-y-auto no-scrollbar"></div>
+            </div>
+        </section>
+
         <!-- FOOTER -->
         <footer class="mt-10 px-6 text-center text-muted">
             <p class="text-xs">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
@@ -401,8 +448,17 @@
                         Digital Wedding Invitation
                     </p>
 
+                    <!-- Kontak WhatsApp Owner -->
+                    <a href="https://wa.me/6282280688504?text=Halo%20Admin%20S.A.H%20WEDDING%2C%20saya%20tertarik%20pesan%20undangan%20digital."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-sm transition">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span>WA: 0822-8068-8504</span>
+                    </a>
+
                     <!-- Divider -->
-                    <div class="w-24 h-[1px] bg-navy/15 my-2"></div>
+                    <div class="w-24 h-[1px] bg-navy/15 my-2.5"></div>
 
                     <!-- Copyright -->
                     <p class="text-[10px] text-muted leading-relaxed">
@@ -414,35 +470,35 @@
         </footer>
     </main>
 
-    <!-- =========================================================== -->
-    <!-- NAVIGASI MENU BAWAH (PINDAH ANTAR SLIDE)                    -->
-    <!-- =========================================================== -->
-    <nav aria-label="Navigasi Slide Undangan" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-[430px] bg-navy/92 backdrop-blur-md text-white rounded-2xl border border-cyanaccent/30 shadow-2xl px-2 py-2 flex items-center justify-around">
-        <a href="#sec-beranda" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
+    <!-- NAVIGASI MENU BAWAH (PINDAH ANTAR SLIDE) -->
+    <nav aria-label="Navigasi Slide Undangan" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[96%] max-w-[440px] bg-navy/92 backdrop-blur-md text-white rounded-2xl border border-cyanaccent/30 shadow-2xl px-1.5 py-2 flex items-center justify-around">
+        <a href="#sec-beranda" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
             <i data-lucide="home" class="w-4 h-4 text-cyanaccent"></i>
             Beranda
         </a>
-        <a href="#sec-profil" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
+        <a href="#sec-profil" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
             <i data-lucide="user" class="w-4 h-4 text-cyanaccent"></i>
             Profil
         </a>
-        <a href="#sec-acara" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
+        <a href="#sec-acara" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
             <i data-lucide="calendar" class="w-4 h-4 text-cyanaccent"></i>
             Acara
         </a>
-        <a href="#sec-doa" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
+        <a href="#sec-doa" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
             <i data-lucide="heart-handshake" class="w-4 h-4 text-cyanaccent"></i>
             Doa
         </a>
-        <a href="#sec-hadiah" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
+        <a href="#sec-hadiah" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
             <i data-lucide="gift" class="w-4 h-4 text-cyanaccent"></i>
             Hadiah
         </a>
+        <a href="#sec-rsvp" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition text-[10px] font-semibold text-skywash">
+            <i data-lucide="message-square-heart" class="w-4 h-4 text-cyanaccent"></i>
+            RSVP
+        </a>
     </nav>
 
-    <!-- =========================================================== -->
-    <!-- MODAL ADMIN: KELOLA MUSIK & FOTO                            -->
-    <!-- =========================================================== -->
+    <!-- MODAL ADMIN: KELOLA MUSIK & FOTO -->
     <div id="admin-modal" class="hidden fixed inset-0 z-[60] bg-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             <div class="bg-navy text-white px-5 py-4 flex items-center justify-between">
@@ -690,6 +746,85 @@
             a.download = 'index.html';
             a.click();
             showStatus('File index.html terbaru berhasil didownload!');
+        });
+
+        // ==================== LOGIKA RSVP & UCAPAN ====================
+        const WISHES_KEY = 'khitan_gabriel_wishes_v1';
+        const defaultWishes = [
+            {
+                name: 'Keluarga Besar',
+                status: 'Hadir',
+                message: 'Barakallahu fiik, semoga Gabriel Elwinata tumbuh menjadi anak yang saleh, sehat, dan kebanggaan orang tua!',
+                time: 'Baru saja'
+            }
+        ];
+
+        let wishes = [...defaultWishes];
+        try {
+            const savedWishes = localStorage.getItem(WISHES_KEY);
+            if (savedWishes) wishes = JSON.parse(savedWishes);
+        } catch (e) {}
+
+        function renderWishes() {
+            const list = document.getElementById('wishes-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            let cHadir = 0, cRagu = 0, cTidak = 0;
+            wishes.forEach((w) => {
+                if (w.status === 'Hadir') cHadir++;
+                else if (w.status === 'Ragu') cRagu++;
+                else cTidak++;
+
+                const badgeClass = w.status === 'Hadir'
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : w.status === 'Ragu'
+                        ? 'bg-amber-100 text-amber-700'
+                        : 'bg-slate-200 text-slate-700';
+
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-xl bg-ice border border-skywash';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-xs text-navy"></span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full ${badgeClass} font-semibold shrink-0"></span>
+                    </div>
+                    <p class="text-xs text-muted mt-1 leading-relaxed"></p>
+                    <p class="text-[10px] text-slate-400 mt-1.5"></p>
+                `;
+                card.querySelector('span.font-bold').textContent = w.name;
+                card.querySelector('span.rounded-full').textContent = w.status;
+                card.querySelectorAll('p')[0].textContent = w.message;
+                card.querySelectorAll('p')[1].textContent = w.time || '';
+                list.appendChild(card);
+            });
+
+            document.getElementById('stat-hadir').textContent = cHadir;
+            document.getElementById('stat-ragu').textContent = cRagu;
+            document.getElementById('stat-tidak').textContent = cTidak;
+        }
+        renderWishes();
+
+        if (guest && document.getElementById('rsvp-name')) {
+            document.getElementById('rsvp-name').value = guest;
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const status = document.getElementById('rsvp-status').value;
+            const message = document.getElementById('rsvp-message').value.trim();
+            if (!name || !message) return;
+
+            wishes.unshift({
+                name,
+                status,
+                message,
+                time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+            });
+            try { localStorage.setItem(WISHES_KEY, JSON.stringify(wishes)); } catch (e) {}
+            renderWishes();
+            e.target.reset();
         });
     </script>
 </body>
