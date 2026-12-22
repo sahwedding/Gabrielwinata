@@ -34,6 +34,7 @@
                         pitchblue: '#1B3B6F',
                         royal: '#1D4ED8',
                         navy: '#0B1F3A',
+                        portalnavy: '#1E3A5F',
                         cyanaccent: '#38BDF8',
                         gold: {
                             light: '#FDE68A',
@@ -148,11 +149,19 @@
             background-color: #1D4ED8;
             color: #ffffff;
         }
+        .role-btn.active {
+            background-color: #1E3A5F;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(30, 58, 95, 0.25);
+        }
     </style>
 
     <!-- KONFIGURASI UNDANGAN (AUTO-UPDATE SAAT ADMIN EKSPOR HTML) -->
     <script id="embedded-config-json" type="application/json">
 {
+  "baseUrl": "https://sahwedding.github.io/Gabrielwinata/",
+  "pinTamu": "654321",
+  "pinAdmin": "123456",
   "childShort": "Gabriel",
   "childFull": "Gabriel Elwinata",
   "childOrder": "Putra Pertama dari",
@@ -254,14 +263,9 @@
             </div>
         </button>
 
-        <!-- TOMBOL ADMIN 1: EDIT KONTEN (TERSEMBUNYI, ?admin=1) -->
-        <button id="admin-fab" type="button" title="Admin Edit Undangan" style="display:none" class="hidden fixed top-4 left-4 z-40 w-10 h-10 rounded-full bg-royal text-white shadow-lg border-2 border-white items-center justify-center hover:scale-105 transition">
-            <i data-lucide="settings" class="w-4 h-4"></i>
-        </button>
-
-        <!-- TOMBOL ADMIN 2: SEBAR LINK TAMU (TERSEMBUNYI, ?tamu=1) -->
-        <button id="share-fab" type="button" title="Admin Sebar Link Tamu" style="display:none" class="hidden fixed top-16 left-4 z-40 w-10 h-10 rounded-full bg-emerald-600 text-white shadow-lg border-2 border-white items-center justify-center hover:scale-105 transition">
-            <i data-lucide="share-2" class="w-4 h-4"></i>
+        <!-- TOMBOL PORTAL ADMIN (TERSEMBUNYI, MUNCUL SAAT ?admin=1) -->
+        <button id="portal-fab" type="button" title="Portal Login Admin" style="display:none" class="hidden fixed top-4 left-4 z-40 w-10 h-10 rounded-full bg-portalnavy text-white shadow-lg border-2 border-white items-center justify-center hover:scale-105 transition">
+            <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
 
         <!-- SECTION 1: BERANDA / HERO -->
@@ -270,8 +274,8 @@
 
             <div class="relative z-10">
                 <p class="reveal font-arabic text-2xl text-gold-light mb-2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-                <!-- Ketuk 5x teks ini untuk membuka Admin Edit (?admin=1) -->
-                <p id="secret-admin-trigger" class="reveal delay-1 text-[11px] uppercase tracking-[0.25em] text-cyanaccent font-semibold select-none cursor-pointer">
+                <!-- Ketuk 5x teks ini untuk membuka Portal Login Admin -->
+                <p id="secret-portal-trigger" class="reveal delay-1 text-[11px] uppercase tracking-[0.25em] text-cyanaccent font-semibold select-none cursor-pointer">
                     Walimatul Khitan
                 </p>
 
@@ -317,8 +321,7 @@
                 <div class="w-11 h-11 mx-auto rounded-full bg-ice text-royal flex items-center justify-center mb-3 animate-sway">
                     <i data-lucide="trophy" class="w-5 h-5"></i>
                 </div>
-                <!-- Ketuk 5x teks ini untuk membuka Admin Sebar Link Tamu (?tamu=1) -->
-                <p id="secret-share-trigger" class="text-xs font-semibold uppercase tracking-widest text-royal select-none cursor-pointer">Assalamu'alaikum Wr. Wb.</p>
+                <p class="text-xs font-semibold uppercase tracking-widest text-royal">Assalamu'alaikum Wr. Wb.</p>
                 <p class="text-sm text-muted leading-relaxed mt-3">
                     Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan tasyakuran khitan putra kami:
                 </p>
@@ -544,14 +547,119 @@
     </nav>
 
     <!-- =========================================================== -->
-    <!-- MODAL ADMIN 1: EDIT KONTEN & MEDIA (KHUSUS ANDA / ?admin=1) -->
+    <!-- 1. MODAL PORTAL LOGIN ADMIN (SEBAR TAMU & ADMIN KONTEN)     -->
     <!-- =========================================================== -->
-    <div id="admin-modal" style="display:none" class="hidden fixed inset-0 z-[60] bg-navy/75 backdrop-blur-sm items-center justify-center p-3">
+    <div id="portal-modal" style="display:none" class="hidden fixed inset-0 z-[70] bg-navy/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white w-full max-w-[360px] rounded-[28px] shadow-2xl p-6 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-[#F5ECD4] text-[#9A7A2E] flex items-center justify-center mb-3">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-portalnavy">Portal Login Admin</h3>
+            <p class="text-xs text-muted mt-1 leading-relaxed">
+                Pilih jenis akses lalu masukkan PIN sesuai peran Anda:
+            </p>
+
+            <!-- Toggle Peran -->
+            <div class="mt-4 p-1 rounded-full bg-[#EEF3F9] border border-[#D8E2EE] grid grid-cols-2 gap-1">
+                <button type="button" id="role-tamu-btn" class="role-btn active py-2 rounded-full text-[11px] font-bold tracking-wide uppercase transition">
+                    Sebar Tamu
+                </button>
+                <button type="button" id="role-konten-btn" class="role-btn py-2 rounded-full text-[11px] font-bold tracking-wide uppercase text-portalnavy transition">
+                    Admin Konten
+                </button>
+            </div>
+
+            <!-- Keterangan PIN -->
+            <div id="role-hint-box" class="mt-3 rounded-xl bg-[#EEF3F9] px-3 py-2 text-[11px] text-portalnavy leading-snug">
+                Khusus membuat link &amp; teks WA undangan tamu (PIN Default: <strong>654321</strong>).
+            </div>
+
+            <!-- Input PIN -->
+            <input id="portal-pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN..." class="mt-3.5 w-full px-4 py-3 rounded-2xl border border-[#CBD5E1] text-center text-sm tracking-[0.25em] font-semibold focus:outline-none focus:ring-2 focus:ring-portalnavy">
+            <p id="portal-pin-error" class="text-[11px] text-red-600 font-semibold mt-1.5 hidden">PIN salah, silakan coba lagi.</p>
+
+            <!-- Tombol Batal & Masuk -->
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+                <button type="button" id="portal-cancel-btn" class="py-2.5 rounded-2xl border border-[#CBD5E1] text-portalnavy font-semibold text-sm hover:bg-slate-50 transition">
+                    Batal
+                </button>
+                <button type="button" id="portal-login-btn" class="py-2.5 rounded-2xl bg-portalnavy text-white font-semibold text-sm hover:bg-navy transition">
+                    Masuk
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- 2. MODAL ADMIN SEBAR UNDANGAN TAMU                          -->
+    <!-- =========================================================== -->
+    <div id="share-modal" style="display:none" class="hidden fixed inset-0 z-[65] bg-navy/70 backdrop-blur-sm items-center justify-center p-3">
+        <div class="bg-[#F8FAFD] w-full max-w-[440px] rounded-[26px] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <!-- Header Navy -->
+            <div class="bg-portalnavy text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4 text-gold-light"></i>
+                        <h3 class="font-display text-lg font-bold">Admin Sebar Undangan Tamu</h3>
+                    </div>
+                    <p class="text-[11px] text-skywash/90 mt-0.5">Buat link pribadi &amp; teks pengantar WhatsApp untuk setiap tamu.</p>
+                </div>
+                <button id="share-close-btn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-4">
+                <!-- Card Utama Input & Pratinjau -->
+                <div class="bg-white rounded-2xl border border-[#DCE5F0] p-4 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold tracking-wider text-portalnavy uppercase">Nama Tamu Undangan</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-portalnavy text-white text-[10px] font-semibold">Link Read-Only</span>
+                    </div>
+
+                    <input id="share-single-name" type="text" placeholder="Ketik nama tamu, misal: Ust. Abdullah & Keluarga" class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs focus:outline-none focus:ring-2 focus:ring-portalnavy">
+
+                    <div class="rounded-xl bg-[#F1F5FA] border border-[#DCE5F0] px-3.5 py-2.5">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-portalnavy/80">Pratinjau Tautan Undangan:</p>
+                        <p id="share-preview-url" class="text-[11px] font-mono text-portalnavy break-all mt-1">https://sahwedding.github.io/Gabrielwinata/</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button id="share-copy-link-btn" type="button" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-portalnavy hover:bg-navy text-white text-xs font-semibold transition">
+                            <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                            <span id="share-copy-link-label">Salin Link Saja</span>
+                        </button>
+                        <button id="share-copy-wa-btn" type="button" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-portalnavy hover:bg-navy text-white text-xs font-semibold transition">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <span id="share-copy-wa-label">Salin Teks WA + Link</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Daftar Cepat Tamu (Sesi Ini) -->
+                <div class="bg-white rounded-2xl border border-[#DCE5F0] p-4 shadow-xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-bold tracking-wider text-portalnavy uppercase">Daftar Cepat Tamu (Sesi Ini)</span>
+                        <button id="share-clear-history" type="button" class="text-[11px] text-portalnavy underline hover:text-red-600 transition">Bersihkan</button>
+                    </div>
+                    <p class="text-[11px] text-muted mb-3">Klik nama di bawah untuk menyalin ulang link/teks WA dengan cepat:</p>
+                    <div id="share-history-list" class="space-y-2 max-h-48 overflow-y-auto no-scrollbar">
+                        <p class="text-[11px] italic text-slate-400 text-center py-2">Belum ada riwayat nama tamu dibuat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- 3. MODAL ADMIN KONTEN & MEDIA                               -->
+    <!-- =========================================================== -->
+    <div id="admin-modal" style="display:none" class="hidden fixed inset-0 z-[65] bg-navy/75 backdrop-blur-sm items-center justify-center p-3">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="bg-navy text-white px-5 py-4 flex items-center justify-between shrink-0">
                 <div>
-                    <h3 class="font-display font-bold text-base">Admin Edit Undangan</h3>
-                    <p class="text-[11px] text-cyanaccent">Khusus Pembuat • Identitas, Acara, Rekening &amp; YouTube</p>
+                    <h3 class="font-display font-bold text-base">Admin Konten Undangan</h3>
+                    <p class="text-[11px] text-cyanaccent">Identitas, Acara, Lokasi, Rekening, Foto &amp; YouTube</p>
                 </div>
                 <button id="admin-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-white/10">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -691,49 +799,13 @@
         </div>
     </div>
 
-    <!-- =========================================================== -->
-    <!-- MODAL ADMIN 2: KHUSUS SEBAR LINK TAMU (?tamu=1)             -->
-    <!-- =========================================================== -->
-    <div id="share-modal" style="display:none" class="hidden fixed inset-0 z-[60] bg-navy/75 backdrop-blur-sm items-center justify-center p-3">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-            <div class="bg-emerald-700 text-white px-5 py-4 flex items-center justify-between shrink-0">
-                <div>
-                    <h3 class="font-display font-bold text-base">Sebar Link Tamu</h3>
-                    <p class="text-[11px] text-emerald-100">Khusus Keluarga • Buat &amp; Kirim Undangan WhatsApp</p>
-                </div>
-                <button id="share-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-white/10">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-5 overflow-y-auto space-y-4 text-xs flex-1">
-                <div>
-                    <label class="font-bold text-navy block mb-1">URL Dasar Undangan</label>
-                    <input id="share-base-url" type="text" value="https://sahwedding.github.io/Gabrielwinata/" class="w-full px-3 py-2 rounded-xl border border-skywash bg-ice/70 text-[11px]">
-                </div>
-
-                <div>
-                    <label class="font-bold text-navy block mb-1">Daftar Nama Tamu (1 nama per baris)</label>
-                    <textarea id="share-guest-names" rows="4" placeholder="Contoh:&#10;Bpk. Ahmad & Keluarga&#10;Ibu Siti&#10;Teman-teman SD Gabriel" class="w-full px-3 py-2 rounded-xl border border-skywash bg-ice/60"></textarea>
-                </div>
-
-                <button id="share-generate-btn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm">
-                    <i data-lucide="wand-2" class="w-4 h-4"></i>
-                    Buat Daftar Link Tamu
-                </button>
-
-                <div id="share-results" class="space-y-2.5 max-h-60 overflow-y-auto no-scrollbar"></div>
-            </div>
-        </div>
-    </div>
-
     <!-- YouTube IFrame API -->
     <script src="https://www.youtube.com/iframe_api"></script>
 
     <script>
         if (window.lucide) lucide.createIcons();
 
-        const STORAGE_KEY = 'khitan_gabriel_config_v5';
+        const STORAGE_KEY = 'khitan_gabriel_config_v6';
         const defaultConfig = JSON.parse(document.getElementById('embedded-config-json').textContent);
         let config = { ...defaultConfig };
 
@@ -850,6 +922,7 @@
             document.getElementById('bank-number').textContent = config.bankNumber;
             document.getElementById('bank-holder').textContent = config.bankHolder;
             document.getElementById('footer-family').textContent = `Keluarga ${config.fatherName} & ${config.motherName}`;
+            document.getElementById('share-preview-url').textContent = config.baseUrl || 'https://sahwedding.github.io/Gabrielwinata/';
             targetDate = new Date(config.isoDate).getTime();
         }
         applyConfig();
@@ -858,16 +931,166 @@
         const guest = params.get('to');
         if (guest) document.getElementById('guest-name').textContent = guest;
 
-        // ==================== DUA ADMIN TERPISAH ====================
-        const adminFab = document.getElementById('admin-fab');
-        const adminModal = document.getElementById('admin-modal');
-        const shareFab = document.getElementById('share-fab');
+        // ==================== PORTAL LOGIN ADMIN (PIN) ====================
+        const portalFab = document.getElementById('portal-fab');
+        const portalModal = document.getElementById('portal-modal');
+        const roleTamuBtn = document.getElementById('role-tamu-btn');
+        const roleKontenBtn = document.getElementById('role-konten-btn');
+        const roleHintBox = document.getElementById('role-hint-box');
+        const portalPinInput = document.getElementById('portal-pin-input');
+        const portalPinError = document.getElementById('portal-pin-error');
         const shareModal = document.getElementById('share-modal');
+        const adminModal = document.getElementById('admin-modal');
         const admStatus = document.getElementById('adm-status');
 
-        function showAdminFab() { adminFab.classList.remove('hidden'); adminFab.style.display = 'flex'; }
-        function showShareFab() { shareFab.classList.remove('hidden'); shareFab.style.display = 'flex'; }
+        let selectedRole = 'tamu';
 
+        function openModal(el) { el.classList.remove('hidden'); el.style.display = 'flex'; }
+        function closeModal(el) { el.classList.add('hidden'); el.style.display = 'none'; }
+
+        function showPortalFab() { portalFab.classList.remove('hidden'); portalFab.style.display = 'flex'; }
+        function openPortalModal() {
+            portalPinInput.value = '';
+            portalPinError.classList.add('hidden');
+            openModal(portalModal);
+        }
+
+        if (params.get('admin') === '1') showPortalFab();
+
+        let tapP = 0, timerP = null;
+        document.getElementById('secret-portal-trigger').addEventListener('click', () => {
+            tapP++; clearTimeout(timerP); timerP = setTimeout(() => tapP = 0, 1500);
+            if (tapP >= 5) { tapP = 0; showPortalFab(); openPortalModal(); }
+        });
+
+        portalFab.addEventListener('click', openPortalModal);
+        document.getElementById('portal-cancel-btn').addEventListener('click', () => closeModal(portalModal));
+
+        roleTamuBtn.addEventListener('click', () => {
+            selectedRole = 'tamu';
+            roleTamuBtn.classList.add('active');
+            roleKontenBtn.classList.remove('active');
+            roleHintBox.innerHTML = 'Khusus membuat link &amp; teks WA undangan tamu (PIN Default: <strong>654321</strong>).';
+            portalPinError.classList.add('hidden');
+        });
+        roleKontenBtn.addEventListener('click', () => {
+            selectedRole = 'konten';
+            roleKontenBtn.classList.add('active');
+            roleTamuBtn.classList.remove('active');
+            roleHintBox.innerHTML = 'Khusus edit identitas, acara, lokasi, rekening, foto &amp; musik (PIN Default: <strong>123456</strong>).';
+            portalPinError.classList.add('hidden');
+        });
+
+        document.getElementById('portal-login-btn').addEventListener('click', () => {
+            const pin = portalPinInput.value.trim();
+            if (selectedRole === 'tamu') {
+                if (pin === (config.pinTamu || '654321')) {
+                    closeModal(portalModal);
+                    openModal(shareModal);
+                } else {
+                    portalPinError.classList.remove('hidden');
+                }
+            } else {
+                if (pin === (config.pinAdmin || '123456')) {
+                    closeModal(portalModal);
+                    openAdminModal();
+                } else {
+                    portalPinError.classList.remove('hidden');
+                }
+            }
+        });
+
+        portalPinInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('portal-login-btn').click();
+        });
+
+        // ==================== ADMIN SEBAR UNDANGAN TAMU ====================
+        const shareSingleName = document.getElementById('share-single-name');
+        const sharePreviewUrl = document.getElementById('share-preview-url');
+        const shareHistoryList = document.getElementById('share-history-list');
+        let guestHistory = [];
+
+        function getBaseUrl() {
+            return (config.baseUrl || 'https://sahwedding.github.io/Gabrielwinata/').split('?')[0];
+        }
+        function buildGuestUrl(name) {
+            const base = getBaseUrl();
+            return name ? `${base}?to=${encodeURIComponent(name)}` : base;
+        }
+        function buildGuestMessage(name) {
+            const url = buildGuestUrl(name);
+            return `Assalamu'alaikum Wr. Wb.\nKepada Yth. *${name || 'Tamu Undangan'}*\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara *Walimatul Khitan ${config.childFull}* pada:\nHari/Tgl: ${config.dateFormatted}\nTempat: ${config.venueName}\n\nBuka undangan digital:\n${url}\n\nTerima kasih atas doa restunya.\nWassalamu'alaikum Wr. Wb.\n(${config.fatherName} & ${config.motherName})`;
+        }
+
+        function renderGuestHistory() {
+            if (!guestHistory.length) {
+                shareHistoryList.innerHTML = '<p class="text-[11px] italic text-slate-400 text-center py-2">Belum ada riwayat nama tamu dibuat.</p>';
+                return;
+            }
+            shareHistoryList.innerHTML = '';
+            guestHistory.forEach(name => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F1F5FA] border border-[#DCE5F0]';
+                row.innerHTML = `
+                    <span class="text-xs font-semibold text-portalnavy truncate"></span>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" class="h-link px-2 py-1 rounded-lg bg-portalnavy text-white text-[10px] font-semibold">Link</button>
+                        <button type="button" class="h-wa px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-semibold">WA</button>
+                    </div>
+                `;
+                row.querySelector('span').textContent = name;
+                row.querySelector('.h-link').addEventListener('click', (e) => {
+                    navigator.clipboard.writeText(buildGuestUrl(name));
+                    e.target.textContent = '✓';
+                    setTimeout(() => e.target.textContent = 'Link', 1200);
+                });
+                row.querySelector('.h-wa').addEventListener('click', (e) => {
+                    navigator.clipboard.writeText(buildGuestMessage(name));
+                    e.target.textContent = '✓';
+                    setTimeout(() => e.target.textContent = 'WA', 1200);
+                });
+                shareHistoryList.appendChild(row);
+            });
+        }
+
+        function recordHistory(name) {
+            if (!name) return;
+            if (!guestHistory.includes(name)) {
+                guestHistory.unshift(name);
+                renderGuestHistory();
+            }
+        }
+
+        shareSingleName.addEventListener('input', () => {
+            sharePreviewUrl.textContent = buildGuestUrl(shareSingleName.value.trim());
+        });
+
+        document.getElementById('share-copy-link-btn').addEventListener('click', () => {
+            const name = shareSingleName.value.trim();
+            navigator.clipboard.writeText(buildGuestUrl(name));
+            recordHistory(name);
+            const lbl = document.getElementById('share-copy-link-label');
+            lbl.textContent = 'Tersalin!';
+            setTimeout(() => lbl.textContent = 'Salin Link Saja', 1800);
+        });
+
+        document.getElementById('share-copy-wa-btn').addEventListener('click', () => {
+            const name = shareSingleName.value.trim();
+            navigator.clipboard.writeText(buildGuestMessage(name));
+            recordHistory(name);
+            const lbl = document.getElementById('share-copy-wa-label');
+            lbl.textContent = 'Tersalin!';
+            setTimeout(() => lbl.textContent = 'Salin Teks WA + Link', 1800);
+        });
+
+        document.getElementById('share-clear-history').addEventListener('click', () => {
+            guestHistory = [];
+            renderGuestHistory();
+        });
+
+        document.getElementById('share-close-btn').addEventListener('click', () => closeModal(shareModal));
+
+        // ==================== ADMIN KONTEN ====================
         function openAdminModal() {
             document.getElementById('adm-child-short').value = config.childShort || '';
             document.getElementById('adm-child-full').value = config.childFull || '';
@@ -889,113 +1112,10 @@
             document.getElementById('adm-youtube-url').value = config.youtubeUrl || '';
             document.getElementById('adm-yt-start').value = formatSecondsToTime(config.youtubeStart || 0);
             document.getElementById('adm-yt-end').value = config.youtubeEnd ? formatSecondsToTime(config.youtubeEnd) : '';
-            adminModal.classList.remove('hidden');
-            adminModal.style.display = 'flex';
+            openModal(adminModal);
         }
-        function closeAdminModal() { adminModal.classList.add('hidden'); adminModal.style.display = 'none'; }
+        document.getElementById('admin-close-btn').addEventListener('click', () => closeModal(adminModal));
 
-        function openShareModal() { shareModal.classList.remove('hidden'); shareModal.style.display = 'flex'; }
-        function closeShareModal() { shareModal.classList.add('hidden'); shareModal.style.display = 'none'; }
-
-        if (params.get('admin') === '1') showAdminFab();
-        if (params.get('tamu') === '1') showShareFab();
-
-        // Rahasia 1: Ketuk 5x "Walimatul Khitan" -> Admin Edit
-        let tapA = 0, timerA = null;
-        document.getElementById('secret-admin-trigger').addEventListener('click', () => {
-            tapA++; clearTimeout(timerA); timerA = setTimeout(() => tapA = 0, 1500);
-            if (tapA >= 5) { tapA = 0; showAdminFab(); openAdminModal(); }
-        });
-
-        // Rahasia 2: Ketuk 5x "Assalamu'alaikum Wr. Wb." -> Admin Sebar Link Tamu
-        let tapS = 0, timerS = null;
-        document.getElementById('secret-share-trigger').addEventListener('click', () => {
-            tapS++; clearTimeout(timerS); timerS = setTimeout(() => tapS = 0, 1500);
-            if (tapS >= 5) { tapS = 0; showShareFab(); openShareModal(); }
-        });
-
-        adminFab.addEventListener('click', openAdminModal);
-        document.getElementById('admin-close-btn').addEventListener('click', closeAdminModal);
-        shareFab.addEventListener('click', openShareModal);
-        document.getElementById('share-close-btn').addEventListener('click', closeShareModal);
-
-        // Generator Sebar Link Tamu
-        document.getElementById('share-generate-btn').addEventListener('click', () => {
-            const base = (document.getElementById('share-base-url').value.trim() || window.location.origin + window.location.pathname).split('?')[0];
-            const names = document.getElementById('share-guest-names').value.split('\n').map(n => n.trim()).filter(Boolean);
-            const container = document.getElementById('share-results');
-            container.innerHTML = '';
-
-            if (!names.length) {
-                container.innerHTML = '<p class="text-center text-red-600 font-semibold">Masukkan minimal 1 nama tamu.</p>';
-                return;
-            }
-
-            names.forEach(name => {
-                const url = `${base}?to=${encodeURIComponent(name)}`;
-                const message = `Assalamu'alaikum Wr. Wb.\nKepada Yth. *${name}*\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara *Walimatul Khitan ${config.childFull}* pada:\nHari/Tgl: ${config.dateFormatted}\nTempat: ${config.venueName}\n\nBuka undangan digital:\n${url}\n\nTerima kasih atas doa restunya.\nWassalamu'alaikum Wr. Wb.\n(${config.fatherName} & ${config.motherName})`;
-                const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-
-                const card = document.createElement('div');
-                card.className = 'p-3 rounded-2xl bg-ice border border-skywash space-y-2';
-                card.innerHTML = `
-                    <p class="font-bold text-navy text-xs"></p>
-                    <p class="text-[10px] text-royal break-all"></p>
-                    <div class="flex gap-1.5 flex-wrap">
-                        <button type="button" class="copy-link-btn px-2.5 py-1 rounded-lg bg-navy text-white text-[10px] font-semibold">Salin Link</button>
-                        <button type="button" class="copy-msg-btn px-2.5 py-1 rounded-lg bg-royal text-white text-[10px] font-semibold">Salin Teks</button>
-                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-semibold">Kirim WA</a>
-                    </div>
-                `;
-                card.querySelectorAll('p')[0].textContent = name;
-                card.querySelectorAll('p')[1].textContent = url;
-                card.querySelector('.copy-link-btn').addEventListener('click', (e) => {
-                    navigator.clipboard.writeText(url);
-                    e.target.textContent = 'Tersalin!';
-                    setTimeout(() => e.target.textContent = 'Salin Link', 1800);
-                });
-                card.querySelector('.copy-msg-btn').addEventListener('click', (e) => {
-                    navigator.clipboard.writeText(message);
-                    e.target.textContent = 'Tersalin!';
-                    setTimeout(() => e.target.textContent = 'Salin Teks', 1800);
-                });
-                container.appendChild(card);
-            });
-        });
-
-        // ==================== KONTROL UNDANGAN ====================
-        document.getElementById('open-invitation-btn').addEventListener('click', () => {
-            document.getElementById('cover-screen').classList.add('opened');
-            playMusic();
-        });
-        document.getElementById('music-toggle').addEventListener('click', () => {
-            if (isPlaying) pauseMusic(); else playMusic();
-        });
-
-        function updateCountdown() {
-            const diff = Math.max(0, (isNaN(targetDate) ? Date.now() : targetDate) - Date.now());
-            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-            document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-            document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal, .reveal-zoom').forEach(el => observer.observe(el));
-
-        document.getElementById('copy-bank-btn').addEventListener('click', () => {
-            navigator.clipboard.writeText(config.bankNumber.replace(/\s|-/g, '')).then(() => {
-                const label = document.getElementById('copy-bank-text');
-                label.textContent = 'Tersalin!';
-                setTimeout(() => label.textContent = 'Salin Nomor', 2000);
-            });
-        });
-
-        // ==================== TAB & AKSI ADMIN EDIT ====================
         document.querySelectorAll('.admin-tab').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
@@ -1068,10 +1188,10 @@
             showStatus('Semua data berhasil disimpan!');
         });
 
-        // EXPORT HTML BERSIH (KEDUA ADMIN TERTUTUP, COVER UTUH, YOUTUBE BERSIH)
+        // EXPORT HTML BERSIH
         document.getElementById('adm-export-btn').addEventListener('click', () => {
             const clonedDoc = document.documentElement.cloneNode(true);
-            ['#admin-modal', '#admin-fab', '#share-modal', '#share-fab'].forEach(sel => {
+            ['#portal-modal', '#portal-fab', '#admin-modal', '#share-modal'].forEach(sel => {
                 const el = clonedDoc.querySelector(sel);
                 if (el) { el.classList.add('hidden'); el.setAttribute('style', 'display:none'); }
             });
@@ -1090,6 +1210,38 @@
             a.download = 'index.html';
             a.click();
             showStatus('File index.html bersih berhasil didownload!');
+        });
+
+        // ==================== KONTROL UNDANGAN ====================
+        document.getElementById('open-invitation-btn').addEventListener('click', () => {
+            document.getElementById('cover-screen').classList.add('opened');
+            playMusic();
+        });
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            if (isPlaying) pauseMusic(); else playMusic();
+        });
+
+        function updateCountdown() {
+            const diff = Math.max(0, (isNaN(targetDate) ? Date.now() : targetDate) - Date.now());
+            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal, .reveal-zoom').forEach(el => observer.observe(el));
+
+        document.getElementById('copy-bank-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(config.bankNumber.replace(/\s|-/g, '')).then(() => {
+                const label = document.getElementById('copy-bank-text');
+                label.textContent = 'Tersalin!';
+                setTimeout(() => label.textContent = 'Salin Nomor', 2000);
+            });
         });
 
         // ==================== RSVP & UCAPAN ====================
