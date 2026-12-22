@@ -170,6 +170,8 @@
   "bankNumber": "1234-5678-9012-3456",
   "bankHolder": "Ari Winata",
   "youtubeUrl": "https://www.youtube.com/watch?v=5qap5aO4i9A",
+  "youtubeStart": 0,
+  "youtubeEnd": 120,
   "coverImageUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80",
   "heroImageUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80"
 }
@@ -536,12 +538,9 @@
         </a>
     </nav>
 
-    <!-- =========================================================== -->
-    <!-- MODAL ADMIN LENGKAP (IDENTITAS, ACARA & LOKASI, REKENING, MEDIA & YOUTUBE) -->
-    <!-- =========================================================== -->
+    <!-- MODAL ADMIN LENGKAP -->
     <div id="admin-modal" class="hidden fixed inset-0 z-[60] bg-navy/75 backdrop-blur-sm flex items-center justify-center p-3">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-            <!-- Header Modal -->
             <div class="bg-navy text-white px-5 py-4 flex items-center justify-between shrink-0">
                 <div>
                     <h3 class="font-display font-bold text-base">Panel Admin Undangan</h3>
@@ -552,7 +551,6 @@
                 </button>
             </div>
 
-            <!-- Tab Menu Admin -->
             <div class="flex gap-1.5 px-4 pt-3 pb-2 bg-ice border-b border-skywash overflow-x-auto no-scrollbar shrink-0">
                 <button type="button" data-tab="tab-identitas" class="admin-tab active px-3 py-1.5 rounded-lg text-[11px] font-bold text-navy bg-white border border-skywash shrink-0">Identitas</button>
                 <button type="button" data-tab="tab-acara" class="admin-tab px-3 py-1.5 rounded-lg text-[11px] font-bold text-navy bg-white border border-skywash shrink-0">Acara &amp; Lokasi</button>
@@ -560,7 +558,6 @@
                 <button type="button" data-tab="tab-media" class="admin-tab px-3 py-1.5 rounded-lg text-[11px] font-bold text-navy bg-white border border-skywash shrink-0">Foto &amp; YouTube</button>
             </div>
 
-            <!-- Konten Form Tab -->
             <div class="p-5 overflow-y-auto space-y-4 text-xs flex-1">
                 <!-- TAB 1: IDENTITAS -->
                 <div id="tab-identitas" class="admin-panel space-y-3">
@@ -660,7 +657,17 @@
                             Musik Latar YouTube (Link / ID Video)
                         </label>
                         <input id="adm-youtube-url" type="text" placeholder="https://youtu.be/... atau ID video" class="w-full px-3 py-2 rounded-xl border border-skywash bg-white">
-                        <p class="text-[10px] text-muted">Tempel link YouTube penuh (contoh: <code>https://www.youtube.com/watch?v=...</code>) atau cukup ID videonya.</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2">
+                            <div>
+                                <label class="text-[10px] font-bold text-navy block mb-1">Mulai (Menit:Detik)</label>
+                                <input id="adm-yt-start" type="text" placeholder="0:00" class="w-full px-3 py-1.5 rounded-lg border border-skywash bg-white text-xs">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-navy block mb-1">Selesai (Menit:Detik)</label>
+                                <input id="adm-yt-end" type="text" placeholder="2:00" class="w-full px-3 py-1.5 rounded-lg border border-skywash bg-white text-xs">
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-muted">Tempel link YouTube penuh atau ID video. Isi kolom Mulai &amp; Selesai agar lagu berulang di bagian tersebut.</p>
                         <button id="adm-test-yt" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold transition">
                             <i data-lucide="play" class="w-3.5 h-3.5"></i> Tes Putar YouTube
                         </button>
@@ -668,7 +675,6 @@
                 </div>
             </div>
 
-            <!-- Footer Tombol Simpan & Export -->
             <div class="p-4 bg-ice border-t border-skywash shrink-0 space-y-2">
                 <div class="grid grid-cols-2 gap-2.5">
                     <button id="adm-save-btn" type="button" class="py-2.5 rounded-xl bg-royal text-white font-bold text-xs hover:bg-navy transition">
@@ -689,7 +695,7 @@
     <script>
         lucide.createIcons();
 
-        const STORAGE_KEY = 'khitan_gabriel_config_v2';
+        const STORAGE_KEY = 'khitan_gabriel_config_v3';
         const defaultConfig = JSON.parse(document.getElementById('embedded-config-json').textContent);
         let config = { ...defaultConfig };
 
@@ -698,7 +704,6 @@
             if (saved) config = { ...defaultConfig, ...JSON.parse(saved) };
         } catch (e) {}
 
-        // Ekstrak Video ID dari berbagai format URL YouTube
         function extractYouTubeId(input) {
             if (!input) return '';
             const trimmed = input.trim();
@@ -707,10 +712,28 @@
             return match ? match[1] : '';
         }
 
+        function parseTimeToSeconds(val) {
+            if (val === undefined || val === null || val === '') return 0;
+            const str = String(val).trim();
+            if (str.includes(':')) {
+                const parts = str.split(':').map(Number);
+                return (parts[0] || 0) * 60 + (parts[1] || 0);
+            }
+            return parseInt(str, 10) || 0;
+        }
+
+        function formatSecondsToTime(sec) {
+            if (!sec && sec !== 0) return '';
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
         // ==================== YOUTUBE PLAYER ====================
         let ytPlayer = null;
         let ytReady = false;
         let isPlaying = false;
+        let ytLoopTimer = null;
         const eqIcon = document.getElementById('eq-icon');
 
         function setPlayingUI(playing) {
@@ -719,26 +742,56 @@
             else eqIcon.classList.remove('eq-playing');
         }
 
+        function startLoopWatcher() {
+            clearInterval(ytLoopTimer);
+            ytLoopTimer = setInterval(() => {
+                if (!ytReady || !ytPlayer || !isPlaying) return;
+                const startSec = parseInt(config.youtubeStart, 10) || 0;
+                const endSec = parseInt(config.youtubeEnd, 10) || 0;
+                if (endSec > startSec && typeof ytPlayer.getCurrentTime === 'function') {
+                    if (ytPlayer.getCurrentTime() >= endSec) {
+                        ytPlayer.seekTo(startSec, true);
+                    }
+                }
+            }, 500);
+        }
+
         window.onYouTubeIframeAPIReady = function () {
             const videoId = extractYouTubeId(config.youtubeUrl) || '5qap5aO4i9A';
+            const startSec = parseInt(config.youtubeStart, 10) || 0;
+            const endSec = parseInt(config.youtubeEnd, 10) || 0;
+
+            const playerVars = {
+                autoplay: 0,
+                controls: 0,
+                loop: 1,
+                playlist: videoId,
+                playsinline: 1,
+                start: startSec
+            };
+            if (endSec > startSec) playerVars.end = endSec;
+
             ytPlayer = new YT.Player('yt-player', {
                 height: '1',
                 width: '1',
                 videoId: videoId,
-                playerVars: {
-                    autoplay: 0,
-                    controls: 0,
-                    loop: 1,
-                    playlist: videoId,
-                    playsinline: 1
-                },
+                playerVars: playerVars,
                 events: {
                     onReady: function () {
                         ytReady = true;
                     },
                     onStateChange: function (e) {
-                        if (e.data === YT.PlayerState.PLAYING) setPlayingUI(true);
-                        else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) setPlayingUI(false);
+                        if (e.data === YT.PlayerState.PLAYING) {
+                            setPlayingUI(true);
+                            startLoopWatcher();
+                        } else if (e.data === YT.PlayerState.ENDED) {
+                            const s = parseInt(config.youtubeStart, 10) || 0;
+                            ytPlayer.seekTo(s, true);
+                            ytPlayer.playVideo();
+                        } else if (e.data === YT.PlayerState.PAUSED) {
+                            setPlayingUI(false);
+                            clearInterval(ytLoopTimer);
+                        }
                     }
                 }
             });
@@ -756,11 +809,18 @@
                 setPlayingUI(false);
             }
         }
-        function loadYouTubeTrack(urlOrId, autoPlay) {
+        function loadYouTubeTrack(urlOrId, autoPlay, customStart, customEnd) {
             const id = extractYouTubeId(urlOrId);
             if (!id || !ytReady || !ytPlayer) return;
-            if (autoPlay) ytPlayer.loadVideoById(id);
-            else ytPlayer.cueVideoById(id);
+            const opts = {
+                videoId: id,
+                startSeconds: customStart !== undefined ? customStart : (parseInt(config.youtubeStart, 10) || 0)
+            };
+            const eSec = customEnd !== undefined ? customEnd : (parseInt(config.youtubeEnd, 10) || 0);
+            if (eSec > opts.startSeconds) opts.endSeconds = eSec;
+
+            if (autoPlay) ytPlayer.loadVideoById(opts);
+            else ytPlayer.cueVideoById(opts);
         }
 
         // ==================== APPLY CONFIG KE HALAMAN ====================
@@ -793,7 +853,6 @@
         }
         applyConfig();
 
-        // URL Parameters (?to=Nama+Tamu & ?admin=1)
         const params = new URLSearchParams(window.location.search);
         const guest = params.get('to');
         if (guest) document.getElementById('guest-name').textContent = guest;
@@ -803,7 +862,6 @@
             adminFab.classList.remove('hidden');
         }
 
-        // Akses Admin Rahasia: Ketuk 5x tulisan "Walimatul Khitan" di Hero
         let secretTapCount = 0;
         let secretTapTimer = null;
         document.getElementById('secret-admin-trigger').addEventListener('click', () => {
@@ -817,7 +875,6 @@
             }
         });
 
-        // Tombol Buka Undangan & Toggle Musik
         document.getElementById('open-invitation-btn').addEventListener('click', () => {
             document.getElementById('cover-screen').classList.add('opened');
             playMusic();
@@ -827,7 +884,6 @@
             else playMusic();
         });
 
-        // Countdown
         function updateCountdown() {
             const diff = Math.max(0, (isNaN(targetDate) ? Date.now() : targetDate) - Date.now());
             document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
@@ -838,7 +894,6 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // Scroll Reveal
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(e => {
                 if (e.isIntersecting) e.target.classList.add('in-view');
@@ -846,7 +901,6 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal, .reveal-zoom').forEach(el => observer.observe(el));
 
-        // Salin Rekening
         document.getElementById('copy-bank-btn').addEventListener('click', () => {
             navigator.clipboard.writeText(config.bankNumber.replace(/\s|-/g, '')).then(() => {
                 const label = document.getElementById('copy-bank-text');
@@ -859,7 +913,6 @@
         const adminModal = document.getElementById('admin-modal');
         const admStatus = document.getElementById('adm-status');
 
-        // Tab Switching
         document.querySelectorAll('.admin-tab').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
@@ -897,6 +950,8 @@
             document.getElementById('adm-cover-url').value = config.coverImageUrl || '';
             document.getElementById('adm-hero-url').value = config.heroImageUrl || config.coverImageUrl || '';
             document.getElementById('adm-youtube-url').value = config.youtubeUrl || '';
+            document.getElementById('adm-yt-start').value = formatSecondsToTime(config.youtubeStart || 0);
+            document.getElementById('adm-yt-end').value = config.youtubeEnd ? formatSecondsToTime(config.youtubeEnd) : '';
 
             adminModal.classList.remove('hidden');
         }
@@ -927,8 +982,12 @@
                 showStatus('Link atau ID YouTube tidak valid!');
                 return;
             }
-            loadYouTubeTrack(url, true);
-            showStatus('Memutar musik YouTube...');
+            const s = parseTimeToSeconds(document.getElementById('adm-yt-start').value);
+            const e = parseTimeToSeconds(document.getElementById('adm-yt-end').value);
+            config.youtubeStart = s;
+            config.youtubeEnd = e;
+            loadYouTubeTrack(url, true, s, e);
+            showStatus(`Memutar dari ${formatSecondsToTime(s)}${e > s ? ' s.d. ' + formatSecondsToTime(e) : ''}...`);
         });
 
         document.getElementById('adm-save-btn').addEventListener('click', () => {
@@ -952,10 +1011,16 @@
 
             config.coverImageUrl = document.getElementById('adm-cover-url').value.trim() || config.coverImageUrl;
             config.heroImageUrl = document.getElementById('adm-hero-url').value.trim() || config.heroImageUrl;
+
             const newYt = document.getElementById('adm-youtube-url').value.trim();
-            if (newYt && newYt !== config.youtubeUrl) {
+            const newStart = parseTimeToSeconds(document.getElementById('adm-yt-start').value);
+            const newEnd = parseTimeToSeconds(document.getElementById('adm-yt-end').value);
+
+            config.youtubeStart = newStart;
+            config.youtubeEnd = newEnd;
+            if (newYt && (newYt !== config.youtubeUrl)) {
                 config.youtubeUrl = newYt;
-                loadYouTubeTrack(newYt, false);
+                loadYouTubeTrack(newYt, false, newStart, newEnd);
             }
 
             applyConfig();
